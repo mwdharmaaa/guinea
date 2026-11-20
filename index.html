@@ -2161,6 +2161,285 @@
       return { init, startDelay, resetState, navigateTo };
     })();
 
+    QASandbox.Zones.TrickyForm = (function() {
+      // 1. Custom Dropdown Combobox Controller
+      const combobox = document.getElementById('custom-role-combobox');
+      const listbox = document.getElementById('custom-role-listbox');
+      const display = document.getElementById('custom-role-display');
+      const hiddenInput = document.getElementById('hidden-custom-role');
+      const wrapper = document.getElementById('custom-role-wrapper');
+      const options = listbox ? Array.from(listbox.querySelectorAll('.custom-option')) : [];
+
+      let isOpen = false;
+      let activeIndex = -1;
+
+      function setOpen(open) {
+        isOpen = open;
+        if (!combobox || !listbox) return;
+        combobox.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+          listbox.classList.remove('hidden');
+          if (activeIndex === -1) setActiveIndex(0);
+        } else {
+          listbox.classList.add('hidden');
+          setActiveIndex(-1);
+        }
+      }
+
+      function setActiveIndex(idx) {
+        options.forEach(opt => opt.classList.remove('is-active'));
+        activeIndex = idx;
+        if (idx >= 0 && idx < options.length) {
+          options[idx].classList.add('is-active');
+          combobox.setAttribute('aria-activedescendant', options[idx].id);
+        }
+      }
+
+      function selectOption(idx) {
+        if (idx < 0 || idx >= options.length) return;
+        options.forEach((opt, i) => opt.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
+        const chosen = options[idx];
+        const val = chosen.dataset.value;
+        const label = chosen.querySelector('.opt-text').textContent;
+
+        display.textContent = label;
+        display.style.color = 'var(--text-main)';
+        hiddenInput.value = val;
+        setOpen(false);
+        combobox.focus();
+
+        QASandbox.Logger.logDirect('FORM_DROPDOWN', `Selected role: "${label}"`, combobox, true, { role: val });
+      }
+
+      if (combobox) {
+        combobox.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setOpen(!isOpen);
+        });
+
+        combobox.addEventListener('keydown', (e) => {
+          if (!isOpen) {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setOpen(true);
+            }
+          } else {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              setActiveIndex((activeIndex + 1) % options.length);
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              setActiveIndex((activeIndex - 1 + options.length) % options.length);
+            } else if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectOption(activeIndex);
+            } else if (e.key === 'Escape') {
+              e.preventDefault();
+              setOpen(false);
+            }
+          }
+        });
+      }
+
+      options.forEach((opt, idx) => {
+        opt.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectOption(idx);
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (isOpen && wrapper && !wrapper.contains(e.target)) {
+          setOpen(false);
+        }
+      });
+
+      // 2. Genuine Keystroke Validator
+      const genuineInput = document.getElementById('genuine-username-input');
+      const telemetryBox = document.getElementById('keystroke-telemetry');
+      const statusText = document.getElementById('keystroke-status-text');
+      const valIsTrusted = document.getElementById('telemetry-is-trusted');
+      const valKeyCount = document.getElementById('telemetry-key-count');
+      const valCadence = document.getElementById('telemetry-cadence');
+      const valLastEvent = document.getElementById('telemetry-last-event');
+
+      let trustedKeystrokeCount = 0;
+      let trustedKeystrokeBuffer = '';
+      let lastKeyTimestamp = 0;
+      let cadenceIntervals = [];
+      let isTampered = false;
+      let tamperReason = '';
+
+      const protoValueDesc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+
+      if (genuineInput) {
+        Object.defineProperty(genuineInput, 'value', {
+          get() {
+            return protoValueDesc.get.call(this);
+          },
+          set(newVal) {
+            isTampered = true;
+            tamperReason = `Manipulasi .value = "${newVal}" terdeteksi!`;
+            updateTelemetryUI('error', tamperReason, false);
+            QASandbox.Logger.logDirect('TAMPER_ALERT', `[BLOCKED] Programmatic value override attempted: "${newVal}"`, genuineInput, false, {
+              tamperType: 'PROPERTY_SETTER_INJECTION'
+            });
+            return protoValueDesc.set.call(this, newVal);
+          }
+        });
+
+        genuineInput.addEventListener('keydown', (e) => {
+          if (valLastEvent) valLastEvent.textContent = `keydown ('${e.key}')`;
+
+          if (!e.isTrusted || Object.prototype.hasOwnProperty.call(e, 'isTrusted')) {
+            isTampered = true;
+            tamperReason = 'Synthetic keydown terdeteksi (isTrusted: false)!';
+            updateTelemetryUI('error', tamperReason, false);
+            e.preventDefault();
+            return;
+          }
+
+          const now = performance.now();
+          if (lastKeyTimestamp > 0) {
+            const delta = now - lastKeyTimestamp;
+            if (delta < 5) {
+              isTampered = true;
+              tamperReason = 'Cadence script loop (<5ms) terdeteksi!';
+              updateTelemetryUI('error', tamperReason, true);
+              return;
+            }
+            cadenceIntervals.push(delta);
+            if (cadenceIntervals.length > 10) cadenceIntervals.shift();
+          }
+          lastKeyTimestamp = now;
+
+          if (e.key === 'Backspace') {
+            trustedKeystrokeBuffer = trustedKeystrokeBuffer.slice(0, -1);
+            trustedKeystrokeCount++;
+          } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            trustedKeystrokeBuffer += e.key;
+            trustedKeystrokeCount++;
+          }
+        });
+
+        genuineInput.addEventListener('input', (e) => {
+          if (valLastEvent) valLastEvent.textContent = `input ('${e.data || ''}')`;
+
+          if (!e.isTrusted || Object.prototype.hasOwnProperty.call(e, 'isTrusted')) {
+            isTampered = true;
+            tamperReason = 'Synthetic dispatchEvent("input") terdeteksi!';
+            updateTelemetryUI('error', tamperReason, false);
+            return;
+          }
+
+          if (isTampered) {
+            updateTelemetryUI('error', tamperReason, false);
+            return;
+          }
+
+          const currentVal = protoValueDesc.get.call(genuineInput);
+          if (currentVal !== trustedKeystrokeBuffer) {
+            isTampered = true;
+            tamperReason = `Buffer mismatch: buffer='${trustedKeystrokeBuffer}' vs dom='${currentVal}'`;
+            updateTelemetryUI('error', tamperReason, true);
+            return;
+          }
+
+          if (currentVal.length >= 3) {
+            updateTelemetryUI('valid', `Valid physical input (${trustedKeystrokeCount} verified strokes)`, true);
+          } else {
+            updateTelemetryUI('idle', `Mengetik (${currentVal.length}/3 huruf minimum)...`, true);
+          }
+        });
+      }
+
+      function updateTelemetryUI(status, msg, trustedBool = null) {
+        if (!telemetryBox) return;
+        telemetryBox.className = `telemetry-box status-${status}`;
+        if (statusText) statusText.textContent = msg;
+        if (trustedBool !== null && valIsTrusted) {
+          valIsTrusted.textContent = trustedBool ? 'true (Hardware)' : 'false (Synthetic)';
+          valIsTrusted.style.color = trustedBool ? '#34d399' : '#f87171';
+        }
+        if (valKeyCount) valKeyCount.textContent = trustedKeystrokeCount;
+        if (cadenceIntervals.length > 0 && valCadence) {
+          const avg = Math.round(cadenceIntervals.reduce((a, b) => a + b, 0) / cadenceIntervals.length);
+          valCadence.textContent = `${avg} ms`;
+        }
+      }
+
+      // Attack simulation buttons
+      const btnHackVal = document.getElementById('btn-hack-value');
+      const btnHackDisp = document.getElementById('btn-hack-dispatch');
+      const btnClearKey = document.getElementById('btn-clear-keystroke');
+
+      if (btnHackVal) {
+        btnHackVal.addEventListener('click', () => {
+          genuineInput.value = 'HACKED_VAL';
+        });
+      }
+
+      if (btnHackDisp) {
+        btnHackDisp.addEventListener('click', () => {
+          genuineInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'X', bubbles: true }));
+          genuineInput.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+      }
+
+      if (btnClearKey) {
+        btnClearKey.addEventListener('click', () => {
+          trustedKeystrokeCount = 0;
+          trustedKeystrokeBuffer = '';
+          cadenceIntervals = [];
+          lastKeyTimestamp = 0;
+          isTampered = false;
+          tamperReason = '';
+          protoValueDesc.set.call(genuineInput, '');
+          updateTelemetryUI('idle', 'Menunggu ketikan fisik...', null);
+        });
+      }
+
+      // Submit validator
+      const form = document.getElementById('form-tricky-registration');
+      const feedback = document.getElementById('form-submit-feedback');
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          feedback.classList.remove('hidden', 'feedback-success', 'feedback-error');
+
+          const role = hiddenInput ? hiddenInput.value : '';
+          const currentVal = protoValueDesc.get.call(genuineInput);
+
+          if (!role) {
+            feedback.className = 'form-feedback feedback-error';
+            feedback.textContent = 'Gagal: Silakan pilih Peran Akses dari custom dropdown!';
+            return;
+          }
+
+          if (isTampered) {
+            feedback.className = 'form-feedback feedback-error';
+            feedback.textContent = `Pendaftaran Ditolak: ${tamperReason}`;
+            return;
+          }
+
+          if (currentVal.length < 3 || trustedKeystrokeCount < 3 || currentVal !== trustedKeystrokeBuffer) {
+            feedback.className = 'form-feedback feedback-error';
+            feedback.textContent = 'Gagal: Nama Operator harus diisi minimal 3 ketikan fisik asli!';
+            return;
+          }
+
+          feedback.className = 'form-feedback feedback-success';
+          feedback.innerHTML = `<strong>Registrasi Berhasil Terverifikasi!</strong> Peran: <code>${role}</code> | Operator: <code>${currentVal}</code>`;
+          QASandbox.Logger.logDirect('SUCCESS', 'Form Registration Approved!', form, true, { role, operator: currentVal });
+        });
+      }
+
+      return {
+        init: function() {}
+      };
+    })();
+
   </script>
 </body>
 </html>`;
