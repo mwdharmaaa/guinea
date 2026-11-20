@@ -1923,6 +1923,112 @@
     }
     customElements.define('sandbox-shadow-card', SandboxShadowCard);
 
+    QASandbox.Zones.ShadowIframe = (function() {
+      function getIframeHTML() {
+        return `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      margin: 0; padding: 10px;
+      font-family: -apple-system, sans-serif;
+      background: #090d16; color: #e2e8f0; font-size: 12px;
+    }
+    label { display: block; margin-bottom: 2px; color: #94a3b8; font-size: 11px; }
+    input {
+      width: 100%; box-sizing: border-box; background: #1e293b;
+      border: 1px solid #334155; color: #fff; padding: 5px 8px;
+      border-radius: 4px; font-size: 12px; margin-bottom: 6px; outline: none;
+    }
+    button {
+      background: #9333ea; color: white; border: none; padding: 6px 12px;
+      border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; width: 100%;
+    }
+    button:hover { background: #7e22ce; }
+  </style>
+</head>
+<body>
+  <div style="color:#c084fc; font-weight:600; margin-bottom:6px;">Isolated Document: &lt;iframe&gt;</div>
+  <form id="iframe-form" data-qa="iframe-form">
+    <div>
+      <label for="iframe-user">Nama Pengguna (Iframe):</label>
+      <input type="text" id="iframe-user" data-qa="iframe-user-input" placeholder="Nama..." required />
+    </div>
+    <button type="submit" id="iframe-submit-btn" data-qa="iframe-submit-btn">Kirim dari Iframe</button>
+  </form>
+  <div id="status" style="margin-top: 4px; color: #38bdf8; font-size: 11px;"></div>
+  <script>
+    document.getElementById('iframe-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const user = document.getElementById('iframe-user').value;
+      document.getElementById('status').textContent = '✓ Dikirim ke Parent!';
+      window.parent.postMessage({
+        source: 'SANDBOX_IFRAME',
+        type: 'IFRAME_FORM_SUBMIT',
+        payload: { username: user, timestamp: new Date().toISOString() }
+      }, '*');
+    });
+  </script>
+</body>
+</html>`;
+      }
+
+      function init() {
+        const iframe = document.getElementById('sandbox-iframe');
+        if (iframe) {
+          iframe.srcdoc = getIframeHTML();
+        }
+
+        window.addEventListener('message', (event) => {
+          if (event.data && event.data.source === 'SANDBOX_IFRAME') {
+            const probeBox = document.getElementById('iframe-probe-result');
+            if (probeBox) {
+              probeBox.textContent = `Pesan diterima: ${event.data.type} (user: ${event.data.payload.username})`;
+              probeBox.style.color = '#4ade80';
+            }
+            QASandbox.Logger.logDirect('EVENT', '[Iframe -> Parent]', iframe, true, event.data.payload);
+          }
+        });
+
+        // Probe buttons
+        const probeShadowBtn = document.getElementById('btn-probe-shadow');
+        if (probeShadowBtn) {
+          probeShadowBtn.addEventListener('click', () => {
+            const host = document.getElementById('shadow-host-component');
+            const resultBox = document.getElementById('shadow-probe-result');
+            if (host && host.shadowRoot) {
+              const internalBtn = host.shadowRoot.getElementById('shadow-inside-btn');
+              resultBox.textContent = `Berhasil menembus shadowRoot! Target: <${internalBtn.tagName.toLowerCase()} id="${internalBtn.id}">`;
+              resultBox.style.color = '#4ade80';
+            } else {
+              resultBox.textContent = 'Gagal mengakses shadowRoot';
+              resultBox.style.color = '#f87171';
+            }
+          });
+        }
+
+        const probeIframeBtn = document.getElementById('btn-probe-iframe');
+        if (probeIframeBtn) {
+          probeIframeBtn.addEventListener('click', () => {
+            const resultBox = document.getElementById('iframe-probe-result');
+            try {
+              const doc = iframe.contentDocument || iframe.contentWindow.document;
+              const submitBtn = doc.getElementById('iframe-submit-btn');
+              if (submitBtn) {
+                resultBox.textContent = `Berhasil mengakses contentDocument! Form btn: #${submitBtn.id}`;
+                resultBox.style.color = '#4ade80';
+              }
+            } catch (err) {
+              resultBox.textContent = `Akses terisolasi: ${err.message}`;
+            }
+          });
+        }
+      }
+
+      return { init };
+    })();
+
   </script>
 </body>
 </html>
