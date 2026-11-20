@@ -1578,6 +1578,78 @@
       window.SandboxLogger = { log: logDirect };
     })();
 
+    (function initLoggerGlobalListeners() {
+      const monitored = ['click', 'pointerdown', 'keydown', 'keyup', 'input', 'change', 'submit', 'reset'];
+      monitored.forEach(type => {
+        window.addEventListener(type, (e) => {
+          QASandbox.Logger.logEvent(e);
+        }, true);
+      });
+
+      // Filter chips handling
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          QASandbox.Logger.activeFilter = btn.dataset.filter;
+          const stream = document.getElementById('console-stream');
+          if (stream) {
+            stream.innerHTML = '';
+            QASandbox.Logger.getLogs().forEach(entry => QASandbox.Logger.renderConsoleEntry(entry));
+          }
+        });
+      });
+
+      // Clear button
+      const clearBtn = document.getElementById('btn-console-clear');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          const logs = QASandbox.Logger.getLogs();
+          logs.length = 0;
+          const stream = document.getElementById('console-stream');
+          if (stream) stream.innerHTML = '';
+          const counter = document.getElementById('console-event-counter');
+          if (counter) counter.textContent = '0 events';
+        });
+      }
+
+      // Copy button
+      const copyBtn = document.getElementById('btn-console-copy');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const text = JSON.stringify(QASandbox.Logger.getLogs(), null, 2);
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = '✓ Copied!';
+          setTimeout(() => copyBtn.textContent = orig, 1200);
+        });
+      }
+
+      // Search input
+      const searchInput = document.getElementById('console-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          const q = e.target.value.toLowerCase();
+          const rows = document.querySelectorAll('.console-entry');
+          rows.forEach(r => {
+            const match = r.textContent.toLowerCase().includes(q);
+            r.style.display = match ? 'grid' : 'none';
+          });
+        });
+      }
+    })();
+
   </script>
 </body>
 </html>
