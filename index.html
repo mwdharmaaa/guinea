@@ -1196,6 +1196,125 @@
         </div>
       </div>
     </section>
+      <!-- Challenge 4: Tricky Form & Custom UI -->
+    <section class="challenge-card" id="card-tricky-form" data-qa="card-tricky-form">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="challenge-badge badge-purple">Tantangan 4</span>
+          <h2 class="card-title">Tricky Form & Custom UI</h2>
+        </div>
+        <span class="card-subtitle">Komponen UI non-standar yang menolak manipulasi nilai instan</span>
+      </div>
+
+      <p class="card-description">
+        Form pendaftaran tanpa tag <code>&lt;select&gt;</code> standar (menggunakan custom dropdown WAI-ARIA <code>&lt;div&gt;</code>), serta input teks yang hanya valid jika dipicu oleh <strong>keyboard event asli</strong> (isTrusted: true).
+      </p>
+
+      <form id="form-tricky-registration" class="tricky-form" novalidate>
+        <!-- 1. CUSTOM DIV-BASED DROPDOWN -->
+        <div class="form-group" id="group-custom-role">
+          <label id="lbl-custom-role" class="field-label" for="custom-role-combobox">
+            Pilih Peran Akses (Custom Dropdown): <span style="color:#ef4444;">*</span>
+          </label>
+          
+          <div class="custom-select-wrapper" id="custom-role-wrapper">
+            <div id="custom-role-combobox"
+                 class="custom-combobox"
+                 role="combobox"
+                 tabindex="0"
+                 aria-expanded="false"
+                 aria-haspopup="listbox"
+                 aria-controls="custom-role-listbox"
+                 aria-labelledby="lbl-custom-role custom-role-display"
+                 aria-activedescendant="">
+              <span id="custom-role-display" style="color: var(--text-muted);">Pilih peran operator...</span>
+              <span class="combobox-arrow" aria-hidden="true">▼</span>
+            </div>
+
+            <ul id="custom-role-listbox"
+                class="custom-listbox hidden"
+                role="listbox"
+                aria-labelledby="lbl-custom-role"
+                tabindex="-1">
+              <li id="opt-role-lead" class="custom-option" role="option" aria-selected="false" data-value="qa_lead">
+                <span class="opt-check" aria-hidden="true">✓</span>
+                <span class="opt-text">QA Automation Architect</span>
+                <span class="opt-tag tag-purple">Lead</span>
+              </li>
+              <li id="opt-role-dev" class="custom-option" role="option" aria-selected="false" data-value="ext_dev">
+                <span class="opt-check" aria-hidden="true">✓</span>
+                <span class="opt-text">Browser Extension Engineer</span>
+                <span class="opt-tag tag-blue">Core</span>
+              </li>
+              <li id="opt-role-sec" class="custom-option" role="option" aria-selected="false" data-value="sec_tester">
+                <span class="opt-check" aria-hidden="true">✓</span>
+                <span class="opt-text">Security & Penetration Tester</span>
+                <span class="opt-tag tag-red">Auditor</span>
+              </li>
+              <li id="opt-role-chaos" class="custom-option" role="option" aria-selected="false" data-value="chaos_spec">
+                <span class="opt-check" aria-hidden="true">✓</span>
+                <span class="opt-text">Chaos & Reliability Specialist</span>
+                <span class="opt-tag tag-amber">Chaos</span>
+              </li>
+            </ul>
+
+            <input type="hidden" name="custom_role" id="hidden-custom-role" value="" />
+          </div>
+        </div>
+
+        <!-- 2. GENUINE KEYBOARD VALIDATION INPUT -->
+        <div class="form-group" id="group-genuine-input">
+          <label id="lbl-genuine-username" class="field-label" for="genuine-username-input">
+            Nama Operator Asli (Physical Typing): <span style="color:#ef4444;">*</span>
+          </label>
+          
+          <input type="text"
+                 id="genuine-username-input"
+                 name="operator_name"
+                 data-qa="genuine-username-input"
+                 placeholder="Ketik dengan keyboard fisik (min 3 huruf)..."
+                 autocomplete="off"
+                 spellcheck="false" />
+
+          <!-- Telemetry Box -->
+          <div id="keystroke-telemetry" class="telemetry-box status-idle">
+            <div class="telemetry-header">
+              <span class="status-dot"></span>
+              <span id="keystroke-status-text">Menunggu ketikan fisik...</span>
+            </div>
+            <div class="telemetry-grid">
+              <div>isTrusted: <span id="telemetry-is-trusted" class="telemetry-val">--</span></div>
+              <div>Ketikan Terverifikasi: <span id="telemetry-key-count" class="telemetry-val">0</span></div>
+              <div>Cadence: <span id="telemetry-cadence" class="telemetry-val">-- ms</span></div>
+              <div>Event: <span id="telemetry-last-event" class="telemetry-val">None</span></div>
+            </div>
+          </div>
+
+          <!-- Simulation Attack Buttons -->
+          <div class="attack-simulation-suite">
+            <span class="simulation-title">🧪 Alat Uji Injeksi Script (Test Hack):</span>
+            <div class="simulation-buttons">
+              <button type="button" id="btn-hack-value" class="btn-sm btn-outline-danger">
+                Test input.value = ...
+              </button>
+              <button type="button" id="btn-hack-dispatch" class="btn-sm btn-outline-danger">
+                Test dispatchEvent(Event)
+              </button>
+              <button type="button" id="btn-clear-keystroke" class="btn-sm">
+                Reset Field
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 12px;">
+          <button type="submit" id="btn-submit-registration" class="btn-primary" style="width: 100%;">
+            🚀 Submit Registration Form
+          </button>
+          <div id="form-submit-feedback" class="form-feedback hidden"></div>
+        </div>
+      </form>
+    </section>
   </main>
 </body>
 </html>
