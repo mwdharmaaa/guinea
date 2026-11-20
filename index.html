@@ -2440,6 +2440,163 @@
       };
     })();
 
+    QASandbox.Zones.Chaos = (function() {
+      // 1. Toggle collapse panel
+      const panel = document.getElementById('chaos-control-panel');
+      const toggleBtn = document.getElementById('chaos-panel-toggle');
+      let panelCollapsed = false;
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          panelCollapsed = !panelCollapsed;
+          panel.classList.toggle('is-collapsed', panelCollapsed);
+        });
+      }
+
+      // 2. Trigger Random Pop-up Modal
+      const btnPopup = document.getElementById('btn-chaos-popup');
+      const modalOverlay = document.getElementById('chaos-modal-overlay');
+      const modalCloseX = document.getElementById('chaos-modal-close-x');
+      const modalDismissBtn = document.getElementById('chaos-modal-dismiss-btn');
+      const progressFill = document.getElementById('chaos-countdown-progress');
+      const countdownText = document.getElementById('chaos-countdown-text');
+
+      let popupTimer = null;
+      const countdownSec = 8;
+
+      function showPopup() {
+        modalOverlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        progressFill.style.width = '100%';
+
+        let steps = 0;
+        const totalSteps = countdownSec * 10;
+        clearInterval(popupTimer);
+
+        popupTimer = setInterval(() => {
+          steps++;
+          const pct = Math.max(0, 100 - (steps / totalSteps) * 100);
+          progressFill.style.width = `${pct}%`;
+          const remaining = Math.ceil(countdownSec - steps * 0.1);
+          countdownText.textContent = `Menutup otomatis dalam ${remaining}s...`;
+
+          if (steps >= totalSteps) {
+            closePopup();
+          }
+        }, 100);
+
+        QASandbox.Logger.logDirect('CHAOS_POPUP', '🚨 Sudden Pop-up Modal overlay triggered!', modalOverlay, true, {});
+      }
+
+      function closePopup() {
+        clearInterval(popupTimer);
+        modalOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      if (btnPopup) btnPopup.addEventListener('click', showPopup);
+      if (modalCloseX) modalCloseX.addEventListener('click', closePopup);
+      if (modalDismissBtn) modalDismissBtn.addEventListener('click', closePopup);
+      if (modalOverlay) {
+        modalOverlay.addEventListener('click', (e) => {
+          if (e.target === modalOverlay) closePopup();
+        });
+      }
+
+      // 3. Mutate DOM (Shuffle challenge cards)
+      const btnMutate = document.getElementById('btn-chaos-mutate');
+      function mutateDOM() {
+        const container = document.getElementById('challenge-cards-container');
+        if (!container) return;
+        const cards = Array.from(container.querySelectorAll('.challenge-card'));
+        if (cards.length <= 1) return;
+
+        // Fisher-Yates shuffle
+        for (let i = cards.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cards[i], cards[j]] = [cards[j], cards[i]];
+        }
+
+        cards.forEach(c => {
+          container.appendChild(c);
+          c.classList.remove('flash-card-mutate');
+          void c.offsetWidth;
+          c.classList.add('flash-card-mutate');
+        });
+
+        syncShieldPosition();
+        QASandbox.Logger.logDirect('CHAOS_MUTATE', '🔀 DOM Shuffled: Positional order altered!', container, true, { count: cards.length });
+      }
+      if (btnMutate) btnMutate.addEventListener('click', mutateDOM);
+
+      // 4. Hide / Overlap Element (Click Shield)
+      const btnOverlap = document.getElementById('btn-chaos-overlap');
+      const shield = document.getElementById('chaos-click-shield');
+      const chkDebug = document.getElementById('chk-shield-debug');
+      const shieldHitCount = document.getElementById('shield-hit-count');
+      const statusLabel = document.getElementById('chaos-overlap-status');
+
+      let isShieldActive = false;
+      let hitCount = 0;
+      let targetBtn = null;
+
+      function syncShieldPosition() {
+        if (!isShieldActive || !shield) return;
+        targetBtn = document.getElementById('btn-submit-registration');
+        if (!targetBtn) return;
+        const rect = targetBtn.getBoundingClientRect();
+        shield.style.top = `${rect.top}px`;
+        shield.style.left = `${rect.left}px`;
+        shield.style.width = `${rect.width}px`;
+        shield.style.height = `${rect.height}px`;
+      }
+
+      function toggleShield() {
+        isShieldActive = !isShieldActive;
+        if (isShieldActive) {
+          syncShieldPosition();
+          shield.classList.remove('hidden');
+          statusLabel.textContent = '🛡️ Click Shield: ACTIVE';
+          btnOverlap.classList.add('active-shield-glow');
+        } else {
+          shield.classList.add('hidden');
+          statusLabel.textContent = '🛡️ Hide/Overlap Submit Button';
+          btnOverlap.classList.remove('active-shield-glow');
+        }
+      }
+
+      if (btnOverlap) btnOverlap.addEventListener('click', toggleShield);
+
+      if (chkDebug) {
+        chkDebug.addEventListener('change', (e) => {
+          if (shield) shield.classList.toggle('debug-visible', e.target.checked);
+        });
+      }
+
+      if (shield) {
+        shield.addEventListener('click', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          hitCount++;
+          shieldHitCount.textContent = `Hits: ${hitCount}`;
+          const indicator = shield.querySelector('.shield-hit-indicator');
+          if (indicator) {
+            indicator.style.display = 'flex';
+            indicator.classList.remove('shieldShake');
+            void indicator.offsetWidth;
+            indicator.classList.add('shieldShake');
+            setTimeout(() => indicator.style.display = 'none', 1200);
+          }
+          QASandbox.Logger.logDirect('CLICK_INTERCEPTED', '🛡️ [CLICK SWALLOWED] Click intercepted by transparent shield!', shield, e.isTrusted, { hits: hitCount });
+        });
+      }
+
+      window.addEventListener('resize', syncShieldPosition);
+      window.addEventListener('scroll', syncShieldPosition, { passive: true });
+
+      return { init: function() {} };
+    })();
+
   </script>
 </body>
 </html>`;
