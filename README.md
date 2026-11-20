@@ -44,3 +44,9 @@ Atau jalankan automated test suite:
 ```bash
 bash tests/run_tests.sh
 ```
+
+## Automated Verification
+Run the complete automated test suite including offline audit, DOM assertions, and Headless Chrome tests:
+```bash
+bash tests/run_tests.sh
+```
