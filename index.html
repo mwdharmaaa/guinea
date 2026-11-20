@@ -781,6 +781,33 @@
     .chaos-countdown-label { font-size: 11px; color: var(--text-muted); }
     .chaos-modal-footer { display: flex; justify-content: flex-end; margin-top: 14px; }
     .btn-danger { background: #ef4444; color: #fff; border: none; padding: 6px 14px; border-radius: var(--radius-xs); cursor: pointer; font-weight: 600; font-size: 12px; }
+    .chaos-shield-overlay {
+      position: fixed;
+      z-index: 9998;
+      background: transparent;
+      cursor: not-allowed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chaos-shield-overlay.hidden { display: none; }
+    .chaos-shield-overlay.debug-visible {
+      background: repeating-linear-gradient(45deg, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.15) 10px, rgba(239, 68, 68, 0.3) 10px, rgba(239, 68, 68, 0.3) 20px);
+      border: 2px dashed #ef4444;
+      border-radius: var(--radius-sm);
+    }
+    .shield-hit-indicator {
+      display: none;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid #ef4444;
+      color: #f87171;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
