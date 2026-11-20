@@ -71,6 +71,19 @@
       line-height: 1.5;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
   </style>
 </head>
 <body>
