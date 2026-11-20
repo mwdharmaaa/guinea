@@ -2633,7 +2633,10 @@
       return { init: function() {} };
     })();
 
-    // Public Automation API for browser extensions and test scripts
+    /**
+     * @namespace window.__QA_SANDBOX__
+     * @description Public automation & inspection API for browser extension test suites.
+     */
     window.__QA_SANDBOX__ = {
       getLogs: () => QASandbox.Logger.getLogs(),
       regenerateSelectors: () => QASandbox.Zones.DynamicSelectors.randomizeSelectors(),
