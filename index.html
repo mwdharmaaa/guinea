@@ -1650,6 +1650,66 @@
       }
     })();
 
+    QASandbox.UI = (function() {
+      let isDark = true;
+      let consoleState = 'normal'; // 'normal', 'minimized', 'expanded'
+
+      function initTheme() {
+        const saved = localStorage.getItem('qa_sandbox_theme');
+        if (saved) {
+          isDark = saved === 'dark';
+        } else {
+          isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        applyTheme();
+
+        const toggleBtn = document.getElementById('btn-theme-toggle');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            isDark = !isDark;
+            localStorage.setItem('qa_sandbox_theme', isDark ? 'dark' : 'light');
+            applyTheme();
+          });
+        }
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        const icon = document.getElementById('theme-icon');
+        const text = document.getElementById('theme-text');
+        if (icon) icon.textContent = isDark ? '🌙' : '☀️';
+        if (text) text.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+      }
+
+      function initConsoleResize() {
+        const btnResize = document.getElementById('btn-console-toggle-size');
+        const consoleEl = document.getElementById('event-console');
+        if (!btnResize || !consoleEl) return;
+
+        btnResize.addEventListener('click', () => {
+          if (consoleState === 'normal') {
+            consoleState = 'expanded';
+            consoleEl.classList.remove('minimized');
+            consoleEl.classList.add('expanded');
+          } else if (consoleState === 'expanded') {
+            consoleState = 'minimized';
+            consoleEl.classList.remove('expanded');
+            consoleEl.classList.add('minimized');
+          } else {
+            consoleState = 'normal';
+            consoleEl.classList.remove('minimized', 'expanded');
+          }
+        });
+      }
+
+      return {
+        init: function() {
+          initTheme();
+          initConsoleResize();
+        }
+      };
+    })();
+
   </script>
 </body>
 </html>
