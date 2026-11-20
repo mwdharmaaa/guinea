@@ -1420,6 +1420,27 @@
       UI: null,
       API: null
     };
+    QASandbox.Logger = (function() {
+      const MAX_LOGS = 250;
+      const logs = [];
+      let logId = 0;
+      let activeFilter = 'all';
+      let searchQuery = '';
+      let autoScroll = true;
+
+      let domStream = null;
+      let domCount = null;
+
+      function getLogs() {
+        return [...logs];
+      }
+
+      return {
+        getLogs,
+        MAX_LOGS
+      };
+    })();
+
   </script>
 </body>
 </html>
