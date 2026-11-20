@@ -1,0 +1,6 @@
+# Local temporary artifacts
+node_modules/
+*.log
+.DS_Store
+*.tmp
+__pycache__/
