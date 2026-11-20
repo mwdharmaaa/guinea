@@ -598,6 +598,49 @@
     .tag-red    { background: rgba(239, 68, 68, 0.15); color: #f87171; }
     .tag-amber  { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
     .tag-gray   { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; }
+    .telemetry-box {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s ease;
+    }
+    .telemetry-box.status-idle {
+      background: var(--bg-input);
+      color: var(--text-muted);
+    }
+    .telemetry-box.status-valid {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #34d399;
+    }
+    .telemetry-box.status-error {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #f87171;
+    }
+    .telemetry-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .telemetry-val { font-weight: 600; color: var(--text-main); }
   </style>
 </head>
 <body>
