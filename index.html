@@ -981,6 +981,80 @@
   </header>
   <!-- Main Playground Grid -->
   <main class="playground-grid" id="challenge-cards-container">
+      <!-- Challenge 1: Dynamic Selector Trap -->
+    <section class="challenge-card" id="card-dynamic-selector" data-qa="card-dynamic-selector">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="challenge-badge badge-amber">Tantangan 1</span>
+          <h2 class="card-title">Dynamic Selector Trap</h2>
+        </div>
+        <span class="card-subtitle">ID & Class acak untuk melatih selector yang tangguh</span>
+      </div>
+
+      <p class="card-description">
+        Elemen target di bawah memiliki <code>id</code> dan <code>class</code> yang digenerate acak setiap kali dimuat atau saat tombol 'Regenerate ID' diklik. Gunakan atribut stabil seperti <code>data-qa</code> atau <code>role</code> untuk menargetkannya.
+      </p>
+
+      <!-- Live Inspector Box -->
+      <div class="inspector-box" data-qa="dynamic-inspector-box">
+        <div class="inspector-row">
+          <span class="inspector-label">Current Target Button ID:</span>
+          <code id="display-btn-id" class="code-val">#...</code>
+        </div>
+        <div class="inspector-row">
+          <span class="inspector-label">Current Target Button Class:</span>
+          <code id="display-btn-class" class="code-val">....</code>
+        </div>
+        <div class="inspector-row">
+          <span class="inspector-label">Current Target Input ID:</span>
+          <code id="display-input-id" class="code-val">#...</code>
+        </div>
+        <div class="inspector-stats">
+          <span>Regenerasi: <strong id="stat-regen-count">0</strong></span>
+          <span>Klik Sukses: <strong id="stat-click-count">0</strong></span>
+          <span>Input Terakhir: <strong id="stat-last-input">-</strong></span>
+        </div>
+      </div>
+
+      <!-- Dynamic Interactive Zone -->
+      <div class="target-container" id="dynamic-target-container">
+        <div class="form-group">
+          <label for="dyn-input-placeholder" class="field-label">Target Input Dinamis:</label>
+          <input 
+            type="text" 
+            id="dyn-input-placeholder"
+            class="dyn-class-placeholder"
+            data-qa="dynamic-target-input"
+            data-testid="dynamic-input"
+            name="dynamic_search_field"
+            placeholder="Ketik teks untuk verifikasi selector..."
+          />
+        </div>
+
+        <div class="action-row">
+          <button 
+            type="button" 
+            id="dyn-btn-placeholder"
+            class="dyn-class-placeholder"
+            data-qa="dynamic-target-btn"
+            data-testid="dynamic-btn"
+            role="button"
+            aria-label="Dynamic Target Action Button"
+          >
+            🎯 Klik Target Dinamis
+          </button>
+
+          <button 
+            type="button" 
+            id="btn-regenerate-selectors" 
+            data-qa="btn-regenerate-selectors"
+            class="btn-control"
+          >
+            🔄 Regenerate ID & Classes
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>
