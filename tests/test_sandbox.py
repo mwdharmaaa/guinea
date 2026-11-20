@@ -7,9 +7,10 @@ HTML_PATH = os.path.join(os.path.dirname(__file__), "..", "index.html")
 with open(HTML_PATH, "r", encoding="utf-8") as f:
     HTML_CONTENT = f.read()
 
-# Test 3: Zone 1 Dynamic Selector Trap
-assert 'data-qa="dynamic-target-btn"' in HTML_CONTENT, "Missing data-qa on dynamic button"
-assert 'data-qa="dynamic-target-input"' in HTML_CONTENT, "Missing data-qa on dynamic input"
-assert 'id="btn-regenerate-selectors"' in HTML_CONTENT, "Missing regenerate selectors button"
-assert 'id="display-btn-id"' in HTML_CONTENT, "Missing live inspector display"
-print("✓ Test 3 Passed: Dynamic selector invariant test hooks verified")
+# Test 4: Zone 2 Web Component & Shadow DOM
+assert 'customElements.define('sandbox-shadow-card'' in HTML_CONTENT, "Missing customElements definition"
+assert 'attachShadow({ mode: 'open' })' in HTML_CONTENT, "Missing open shadow root attachment"
+assert 'data-qa="shadow-inside-btn"' in HTML_CONTENT, "Missing shadow internal button"
+assert 'data-qa="shadow-inside-input"' in HTML_CONTENT, "Missing shadow internal input"
+assert 'btn-probe-shadow' in HTML_CONTENT, "Missing shadow probe button"
+print("✓ Test 4 Passed: Open Shadow DOM Web Component contracts verified")
