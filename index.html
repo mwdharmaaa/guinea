@@ -188,6 +188,45 @@
       color: var(--text-muted);
       line-height: 1.5;
     }
+    .inspector-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .inspector-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .inspector-label {
+      color: var(--text-muted);
+      min-width: 175px;
+    }
+    .code-val {
+      font-family: var(--font-mono);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-code);
+      word-break: break-all;
+    }
+    .inspector-stats {
+      display: flex;
+      gap: 16px;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .inspector-stats strong {
+      color: var(--text-main);
+    }
   </style>
 </head>
 <body>
