@@ -1797,6 +1797,132 @@
       return { init, randomizeSelectors };
     })();
 
+    class SandboxShadowCard extends HTMLElement {
+      connectedCallback() {
+        if (this.shadowRoot) return;
+        const shadow = this.attachShadow({ mode: 'open' });
+
+        shadow.innerHTML = `
+          <style>
+            :host {
+              display: block;
+              background: #111827;
+              border: 1px dashed #38bdf8;
+              border-radius: 8px;
+              padding: 12px;
+              color: #f3f4f6;
+              font-family: inherit;
+            }
+            .header {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-bottom: 6px;
+            }
+            .tag {
+              background: rgba(56, 189, 248, 0.15);
+              color: #38bdf8;
+              font-size: 11px;
+              padding: 2px 6px;
+              border-radius: 4px;
+              font-family: monospace;
+            }
+            .desc {
+              font-size: 11.5px;
+              color: #9ca3af;
+              margin-bottom: 8px;
+            }
+            .shadow-btn {
+              background: #0284c7;
+              color: #ffffff;
+              border: none;
+              padding: 6px 12px;
+              border-radius: 6px;
+              font-size: 12px;
+              font-weight: 500;
+              cursor: pointer;
+              transition: background 0.15s;
+            }
+            .shadow-btn:hover { background: #0369a1; }
+            .shadow-input {
+              width: 100%;
+              box-sizing: border-box;
+              background: #1f2937;
+              border: 1px solid #374151;
+              color: #f3f4f6;
+              padding: 6px 8px;
+              border-radius: 6px;
+              font-size: 12px;
+              margin-top: 8px;
+              outline: none;
+            }
+            .shadow-input:focus { border-color: #38bdf8; }
+          </style>
+
+          <div class="header">
+            <strong style="font-size: 12.5px;">Enkapsulasi Shadow DOM</strong>
+            <span class="tag">#shadow-root (open)</span>
+          </div>
+          <p class="desc">Batas enkapsulasi komponen mandiri.</p>
+          
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <button type="button" id="shadow-inside-btn" data-qa="shadow-inside-btn" class="shadow-btn">
+              ⚡ Klik Tombol Shadow DOM
+            </button>
+            <span style="font-size: 11px; color: #9ca3af;">Klik: <b id="shadow-click-count">0</b></span>
+          </div>
+
+          <input 
+            type="text" 
+            id="shadow-inside-input" 
+            data-qa="shadow-inside-input" 
+            class="shadow-input" 
+            placeholder="Ketik teks di dalam Shadow DOM..." 
+          />
+        `;
+
+        let clickCount = 0;
+        const btn = shadow.getElementById('shadow-inside-btn');
+        const input = shadow.getElementById('shadow-inside-input');
+        const countDisplay = shadow.getElementById('shadow-click-count');
+
+        btn.addEventListener('click', (e) => {
+          clickCount++;
+          countDisplay.textContent = clickCount;
+
+          this.dispatchEvent(new CustomEvent('shadow-node-interact', {
+            bubbles: true,
+            composed: true,
+            detail: {
+              type: 'click',
+              targetId: 'shadow-inside-btn',
+              clickCount: clickCount,
+              isTrusted: e.isTrusted
+            }
+          }));
+
+          QASandbox.Logger.logDirect('EVENT', 'Shadow DOM Button Clicked', btn, e.isTrusted, {
+            targetId: 'shadow-inside-btn',
+            clickCount
+          });
+        });
+
+        input.addEventListener('input', (e) => {
+          this.dispatchEvent(new CustomEvent('shadow-node-interact', {
+            bubbles: true,
+            composed: true,
+            detail: {
+              type: 'input',
+              targetId: 'shadow-inside-input',
+              value: e.target.value,
+              isTrusted: e.isTrusted
+            }
+          }));
+        });
+      }
+    }
+    customElements.define('sandbox-shadow-card', SandboxShadowCard);
+
   </script>
 </body>
 </html>
