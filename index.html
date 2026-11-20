@@ -1441,6 +1441,36 @@
       };
     })();
 
+    (function extendLoggerCapture() {
+      function formatSelector(el) {
+        if (!el || !(el instanceof Element)) return el ? String(el.nodeName || el) : 'unknown';
+        const tag = el.tagName.toLowerCase();
+        const id = el.id ? `#${el.id}` : '';
+        const classes = el.classList && el.classList.length > 0 ? `.${Array.from(el.classList).slice(0, 2).join('.')}` : '';
+        const testId = el.getAttribute('data-qa') ? `[data-qa="${el.getAttribute('data-qa')}"]` : '';
+        return `${tag}${id}${classes}${testId}`;
+      }
+
+      function extractPayload(e) {
+        const payload = {};
+        if (e.type === 'click' || e.type === 'pointerdown' || e.type === 'dblclick') {
+          payload.x = e.clientX;
+          payload.y = e.clientY;
+          payload.button = e.button;
+        } else if (e.type === 'keydown' || e.type === 'keyup') {
+          payload.key = e.key;
+          payload.code = e.code;
+        } else if (e.type === 'input' || e.type === 'change') {
+          const val = e.target && 'value' in e.target ? String(e.target.value) : '';
+          payload.value = val.length > 20 ? val.substring(0, 20) + '…' : val;
+        }
+        return payload;
+      }
+
+      QASandbox.Logger.formatSelector = formatSelector;
+      QASandbox.Logger.extractPayload = extractPayload;
+    })();
+
   </script>
 </body>
 </html>
