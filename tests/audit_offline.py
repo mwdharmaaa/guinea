@@ -7,7 +7,7 @@ index_path = os.path.join(os.path.dirname(__file__), "..", "index.html")
 with open(index_path, "r", encoding="utf-8") as f:
     html = f.read()
 
-urls = re.findall(r'https?://[^\s"'<>]+', html)
+urls = re.findall(r'https?://[^\s"\'<>]+', html)
 external_cdns = [u for u in urls if not u.startswith("http://www.w3.org")]
 if external_cdns:
     print(f"FAILED: Found external network URLs: {external_cdns}")
