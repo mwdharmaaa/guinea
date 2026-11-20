@@ -136,6 +136,23 @@
       margin: 24px auto;
       padding: 0 24px;
     }
+    .challenge-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .challenge-card:hover {
+      border-color: var(--border-medium);
+      transform: translateY(-2px);
+    }
   </style>
 </head>
 <body>
