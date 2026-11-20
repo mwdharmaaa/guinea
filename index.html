@@ -1993,6 +1993,10 @@
         payload: { username: user, timestamp: new Date().toISOString() }
       }, '*');
     });
+    /**
+     * @module QASandbox.Zones.AsyncSPA
+     * @description Zone 3: Asynchronous 3000ms delay timer and client-side history.pushState routing.
+     */
     QASandbox.Zones.AsyncSPA = (function() {
       let timerId = null;
       let animFrameId = null;
