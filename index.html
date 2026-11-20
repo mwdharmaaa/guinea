@@ -1710,6 +1710,93 @@
       };
     })();
 
+    QASandbox.Zones.DynamicSelectors = (function() {
+      let regenCount = 0;
+      let clickCount = 0;
+
+      function generateRandomHash(prefix = '', len = 6) {
+        const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+        let str = '';
+        for (let i = 0; i < len; i++) {
+          str += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return prefix ? `${prefix}-${str}` : str;
+      }
+
+      function randomizeSelectors() {
+        regenCount++;
+        const newBtnId = generateRandomHash('btn', 7);
+        const newBtnClasses = `btn-dyn-${generateRandomHash('', 5)} hash-${generateRandomHash('', 8)} dynamic-btn-active`;
+        
+        const newInputId = generateRandomHash('input', 7);
+        const newInputClasses = `input-dyn-${generateRandomHash('', 5)} field-hash-${generateRandomHash('', 8)} dynamic-input-active`;
+
+        const btn = document.querySelector('[data-qa="dynamic-target-btn"]');
+        const input = document.querySelector('[data-qa="dynamic-target-input"]');
+
+        if (btn) {
+          btn.id = newBtnId;
+          btn.className = newBtnClasses;
+        }
+
+        if (input) {
+          input.id = newInputId;
+          input.className = newInputClasses;
+        }
+
+        const dispBtnId = document.getElementById('display-btn-id');
+        const dispBtnClass = document.getElementById('display-btn-class');
+        const dispInputId = document.getElementById('display-input-id');
+        const statRegen = document.getElementById('stat-regen-count');
+
+        if (dispBtnId) dispBtnId.textContent = `#${newBtnId}`;
+        if (dispBtnClass) dispBtnClass.textContent = `.${newBtnClasses.replace(/\s+/g, ' .')}`;
+        if (dispInputId) dispInputId.textContent = `#${newInputId}`;
+        if (statRegen) statRegen.textContent = regenCount;
+
+        QASandbox.Logger.logDirect('INFO', 'Dynamic Selector Regenerated', btn, true, {
+          newBtnId,
+          newInputId,
+          regenCount
+        });
+      }
+
+      function init() {
+        const btnRegen = document.getElementById('btn-regenerate-selectors');
+        const targetBtn = document.querySelector('[data-qa="dynamic-target-btn"]');
+        const targetInput = document.querySelector('[data-qa="dynamic-target-input"]');
+
+        if (btnRegen) {
+          btnRegen.addEventListener('click', randomizeSelectors);
+        }
+
+        if (targetBtn) {
+          targetBtn.addEventListener('click', (e) => {
+            clickCount++;
+            const statClick = document.getElementById('stat-click-count');
+            if (statClick) statClick.textContent = clickCount;
+
+            QASandbox.Logger.logDirect('SUCCESS', 'Dynamic Button Clicked!', targetBtn, e.isTrusted, {
+              elementId: e.target.id,
+              dataQa: e.target.getAttribute('data-qa'),
+              clickCount
+            });
+          });
+        }
+
+        if (targetInput) {
+          targetInput.addEventListener('input', (e) => {
+            const statInput = document.getElementById('stat-last-input');
+            if (statInput) statInput.textContent = e.target.value || '-';
+          });
+        }
+
+        randomizeSelectors();
+      }
+
+      return { init, randomizeSelectors };
+    })();
+
   </script>
 </body>
 </html>
