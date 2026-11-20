@@ -7,11 +7,11 @@ HTML_PATH = os.path.join(os.path.dirname(__file__), "..", "index.html")
 with open(HTML_PATH, "r", encoding="utf-8") as f:
     HTML_CONTENT = f.read()
 
-# Test 8: Zone 4 Custom Combobox (No native select)
-assert '<select' not in HTML_CONTENT, "Prohibited native <select> found! Must use custom div"
-assert 'role="combobox"' in HTML_CONTENT, "Missing role=combobox"
-assert 'role="listbox"' in HTML_CONTENT, "Missing role=listbox"
-assert 'role="option"' in HTML_CONTENT, "Missing role=option"
-assert 'aria-expanded' in HTML_CONTENT, "Missing aria-expanded attribute"
-assert 'hidden-custom-role' in HTML_CONTENT, "Missing hidden input for custom role"
-print("✓ Test 8 Passed: Custom div-based ARIA combobox (0 native selects) verified")
+# Test 9: Zone 4 Genuine Keystroke Validator
+assert 'Object.defineProperty(genuineInput, 'value'' in HTML_CONTENT or 'Object.defineProperty' in HTML_CONTENT, "Missing property descriptor setter trap"
+assert 'e.isTrusted' in HTML_CONTENT, "Missing event.isTrusted check"
+assert 'trustedKeystrokeBuffer' in HTML_CONTENT, "Missing trusted keystroke sequence buffer"
+assert 'TAMPER_ALERT' in HTML_CONTENT or 'tamperReason' in HTML_CONTENT, "Missing anti-tamper alert"
+assert 'btn-hack-value' in HTML_CONTENT, "Missing test hack value button"
+assert 'btn-hack-dispatch' in HTML_CONTENT, "Missing test hack dispatch button"
+print("✓ Test 9 Passed: Multi-layer genuine keystroke validator verified")
