@@ -2597,6 +2597,46 @@
       return { init: function() {} };
     })();
 
+    // Public Automation API for browser extensions and test scripts
+    window.__QA_SANDBOX__ = {
+      getLogs: () => QASandbox.Logger.getLogs(),
+      regenerateSelectors: () => QASandbox.Zones.DynamicSelectors.randomizeSelectors(),
+      triggerChaos: (type) => {
+        if (type === 'popup') document.getElementById('btn-chaos-popup').click();
+        else if (type === 'mutate') document.getElementById('btn-chaos-mutate').click();
+        else if (type === 'overlap') document.getElementById('btn-chaos-overlap').click();
+      },
+      resetDelay: () => QASandbox.Zones.AsyncSPA.resetState(),
+      getStats: () => ({
+        logsCount: QASandbox.Logger.getLogs().length,
+        theme: document.documentElement.getAttribute('data-theme')
+      })
+    };
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('chaos-modal-overlay');
+        if (modal && !modal.classList.contains('hidden')) {
+          document.getElementById('chaos-modal-dismiss-btn').click();
+        }
+      } else if (e.key === '`' && e.ctrlKey) {
+        const resizeBtn = document.getElementById('btn-console-toggle-size');
+        if (resizeBtn) resizeBtn.click();
+      }
+    });
+
+    // Master initialization on DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      QASandbox.UI.init();
+      QASandbox.Zones.DynamicSelectors.init();
+      QASandbox.Zones.ShadowIframe.init();
+      QASandbox.Zones.AsyncSPA.init();
+      QASandbox.Logger.logDirect('INFO', 'QA & Browser Extension Sandbox Playground Ready', document.body, true, {
+        timestamp: new Date().toISOString()
+      });
+    });
+
   </script>
 </body>
 </html>`;
