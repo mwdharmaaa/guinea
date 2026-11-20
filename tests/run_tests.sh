@@ -1,5 +1,12 @@
 #!/bin/bash
 set -e
-echo "=== Running QA Sandbox Automated Test Suite ==="
+echo "======================================================="
+echo "   RUNNING QA SANDBOX AUTOMATED TEST SUITE             "
+echo "======================================================="
+
+python3 tests/audit_offline.py
 python3 tests/test_sandbox.py
-echo "=== All Tests Completed Successfully ==="
+
+echo "======================================================="
+echo "   ALL TEST SUITES PASSED WITHOUT ERRORS!             "
+echo "======================================================="
