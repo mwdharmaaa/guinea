@@ -1098,6 +1098,104 @@
         </div>
       </div>
     </section>
+      <!-- Challenge 3: Async & Delay Simulator -->
+    <section class="challenge-card" id="card-async-simulator" data-qa="card-async-simulator">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="challenge-badge badge-emerald">Tantangan 3</span>
+          <h2 class="card-title">Async & Delay Simulator</h2>
+        </div>
+        <span class="card-subtitle">Pengujian polling waktu tunggu & navigasi client-side SPA</span>
+      </div>
+
+      <p class="card-description">
+        Uji ketahanan automasi Anda terhadap pemuatan data tertunda (asynchronous delay 3000ms) dan perubahan rute Single Page Application tanpa reload browser.
+      </p>
+
+      <!-- Sub-Zone 1: Async Data Loader & Secret Button -->
+      <div class="async-sub-section">
+        <div class="field-label">1. Simulasi Tombol Tertunda (3 Detik)</div>
+        <div class="delay-trigger-bar">
+          <button 
+            type="button" 
+            id="btn-trigger-delay" 
+            data-qa="btn-trigger-delay" 
+            class="btn-primary"
+          >
+            ⏳ Muat Data (Delay 3 Detik)
+          </button>
+
+          <button 
+            type="button" 
+            id="btn-reset-delay" 
+            data-qa="btn-reset-delay" 
+            class="btn-secondary"
+            style="display: none;"
+          >
+            🔄 Reset State
+          </button>
+          
+          <span id="delay-status-text" class="status-indicator">Status: Idle (Belum dimulai)</span>
+        </div>
+
+        <!-- Visual Timer & Progress Bar -->
+        <div id="delay-progress-container" class="progress-track" style="display: none;">
+          <div id="delay-progress-bar" class="progress-fill"></div>
+          <span id="delay-countdown-label" class="countdown-text">3.0s</span>
+        </div>
+
+        <!-- Dynamic Slot for the Secret Button -->
+        <div id="secret-target-slot" class="secret-slot">
+          <!-- Injected strictly at 3000ms -->
+        </div>
+      </div>
+
+      <!-- Sub-Zone 2: SPA Navigation Simulator -->
+      <div class="spa-sub-section">
+        <div class="field-label">2. Simulasi Navigasi SPA (history.pushState)</div>
+        <nav class="spa-nav-tabs" role="tablist">
+          <button 
+            type="button" 
+            class="spa-tab active" 
+            data-qa="spa-nav-dashboard" 
+            data-route="dashboard" 
+            role="tab" 
+            aria-selected="true"
+          >
+            📊 Dashboard
+          </button>
+          <button 
+            type="button" 
+            class="spa-tab" 
+            data-qa="spa-nav-analytics" 
+            data-route="analytics" 
+            role="tab" 
+            aria-selected="false"
+          >
+            📈 Analytics
+          </button>
+          <button 
+            type="button" 
+            class="spa-tab" 
+            data-qa="spa-nav-settings" 
+            data-route="settings" 
+            role="tab" 
+            aria-selected="false"
+          >
+            ⚙️ Settings
+          </button>
+        </nav>
+
+        <div class="spa-url-display">
+          <span>Simulated URL:</span>
+          <code id="spa-current-url" class="code-val">#/spa/dashboard</code>
+        </div>
+
+        <div id="spa-view-viewport" class="spa-viewport" data-qa="spa-viewport">
+          <!-- Dynamically switched SPA view content -->
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>
