@@ -1943,6 +1943,10 @@
     }
     customElements.define('sandbox-shadow-card', SandboxShadowCard);
 
+    /**
+     * @module QASandbox.Zones.ShadowIframe
+     * @description Zone 2: Manages iframe postMessage telemetry and DOM inspection probes.
+     */
     QASandbox.Zones.ShadowIframe = (function() {
       function getIframeHTML() {
         return `<!DOCTYPE html>
