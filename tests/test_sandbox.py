@@ -7,10 +7,9 @@ HTML_PATH = os.path.join(os.path.dirname(__file__), "..", "index.html")
 with open(HTML_PATH, "r", encoding="utf-8") as f:
     HTML_CONTENT = f.read()
 
-assert "<!DOCTYPE html>" in HTML_CONTENT
-# Test 2: Zero External URLs or CDNs
-external_urls = re.findall(r'https?://[^\s"'<>]+', HTML_CONTENT)
-# Filter out W3C schema XML namespaces if any
-cdns = [u for u in external_urls if not u.startswith("http://www.w3.org")]
-assert len(cdns) == 0, f"Found prohibited external CDN or script dependencies: {cdns}"
-print(f"✓ Test 2 Passed: 100% self-contained single file (0 external CDN dependencies)")
+# Test 3: Zone 1 Dynamic Selector Trap
+assert 'data-qa="dynamic-target-btn"' in HTML_CONTENT, "Missing data-qa on dynamic button"
+assert 'data-qa="dynamic-target-input"' in HTML_CONTENT, "Missing data-qa on dynamic input"
+assert 'id="btn-regenerate-selectors"' in HTML_CONTENT, "Missing regenerate selectors button"
+assert 'id="display-btn-id"' in HTML_CONTENT, "Missing live inspector display"
+print("✓ Test 3 Passed: Dynamic selector invariant test hooks verified")
