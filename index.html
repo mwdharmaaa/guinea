@@ -501,6 +501,42 @@
     }
     .m-val { font-size: 18px; font-weight: 700; color: var(--accent-cyan); }
     .m-lbl { font-size: 11px; color: var(--text-muted); }
+    .custom-select-wrapper {
+      position: relative;
+      width: 100%;
+    }
+    .custom-combobox {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .custom-combobox:hover {
+      border-color: var(--border-focus);
+    }
+    .custom-combobox:focus,
+    .custom-combobox.is-focused {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+    }
+    .combobox-arrow {
+      display: flex;
+      align-items: center;
+      transition: transform 0.2s ease;
+      color: var(--text-muted);
+    }
+    .custom-combobox[aria-expanded="true"] .combobox-arrow {
+      transform: rotate(180deg);
+    }
   </style>
 </head>
 <body>
