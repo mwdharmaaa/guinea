@@ -1812,6 +1812,11 @@
       return { init, randomizeSelectors };
     })();
 
+    /**
+     * @class SandboxShadowCard
+     * @extends HTMLElement
+     * @description Zone 2: Custom Web Component with open Shadow DOM boundary and composed events.
+     */
     class SandboxShadowCard extends HTMLElement {
       connectedCallback() {
         if (this.shadowRoot) return;
