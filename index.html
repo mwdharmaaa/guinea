@@ -1349,5 +1349,29 @@
       </div>
     </div>
   </aside>
+  <!-- CHAOS POP-UP MODAL OVERLAY -->
+  <div id="chaos-modal-overlay" class="chaos-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="chaos-modal-title">
+    <div class="chaos-modal-card">
+      <div class="chaos-modal-header">
+        <h3 id="chaos-modal-title" class="chaos-modal-title">⚠️ CHAOS ALERT: Modal Menutupi Layar!</h3>
+        <button type="button" id="chaos-modal-close-x" class="chaos-modal-x-btn" aria-label="Close modal">&times;</button>
+      </div>
+      
+      <p class="chaos-modal-alert-text">
+        Modal tak terduga telah memblokir interaksi halaman! Ekstensi yang menunggu elemen latar belakang harus mendeteksi atau menutup dialog ini.
+      </p>
+      
+      <div class="chaos-progress-bar">
+        <div id="chaos-countdown-progress" class="chaos-progress-fill"></div>
+      </div>
+      <span id="chaos-countdown-text" class="chaos-countdown-label">Menutup otomatis dalam 8s...</span>
+
+      <div class="chaos-modal-footer">
+        <button type="button" id="chaos-modal-dismiss-btn" class="btn-danger">
+          Tutup Modal Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
