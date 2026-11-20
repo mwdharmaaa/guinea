@@ -1316,5 +1316,38 @@
       </form>
     </section>
   </main>
+  <!-- CHAOS CONTROL PANEL (FLOATING MENU BOTTOM-RIGHT) -->
+  <aside id="chaos-control-panel" class="chaos-floating-panel" aria-label="Chaos Testing Panel">
+    <button id="chaos-panel-toggle" class="chaos-panel-btn-toggle" aria-expanded="true">
+      <span class="chaos-pulse-badge"></span>
+      <span class="chaos-toggle-label">⚡ Chaos Control Panel</span>
+      <span id="chaos-toggle-chevron" class="chaos-chevron">▼</span>
+    </button>
+
+    <div id="chaos-panel-content" class="chaos-panel-body">
+      <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px;">
+        Picukan disrupsi tak terduga untuk melatih toleransi error browser extension:
+      </p>
+
+      <div class="chaos-actions-grid">
+        <button type="button" id="btn-chaos-popup" class="chaos-action-btn btn-chaos-danger">
+          <span>🚨 Trigger Random Pop-up</span>
+        </button>
+        <button type="button" id="btn-chaos-mutate" class="chaos-action-btn btn-chaos-warning">
+          <span>🔀 Mutate DOM (Shuffle Cards)</span>
+        </button>
+        <button type="button" id="btn-chaos-overlap" class="chaos-action-btn btn-chaos-purple">
+          <span id="chaos-overlap-status">🛡️ Hide/Overlap Submit Button</span>
+        </button>
+      </div>
+
+      <div class="chaos-shield-debug">
+        <label class="chaos-checkbox-label" for="chk-shield-debug">
+          <input type="checkbox" id="chk-shield-debug" />
+          <span>Tampilkan Outline Click Shield</span>
+        </label>
+      </div>
+    </div>
+  </aside>
 </body>
 </html>
