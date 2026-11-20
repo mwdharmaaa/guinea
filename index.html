@@ -1380,5 +1380,37 @@
       <span id="shield-hit-count">Hits: 0</span>
     </div>
   </div>
+  <!-- DOCKED EVENT LOG CONSOLE (BOTTOM SCREEN) -->
+  <footer class="event-console" id="event-console">
+    <div class="console-toolbar">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>Event Console</span>
+        <span id="console-event-counter" style="color: var(--accent-cyan); font-weight: 700; margin-left: 6px;">0 events</span>
+      </div>
+
+      <div class="console-filters">
+        <button type="button" class="filter-chip active" data-filter="all">All</button>
+        <button type="button" class="filter-chip" data-filter="click">Clicks</button>
+        <button type="button" class="filter-chip" data-filter="input">Input</button>
+        <button type="button" class="filter-chip" data-filter="key">Keys</button>
+        <button type="button" class="filter-chip" data-filter="trusted">Trusted</button>
+        <button type="button" class="filter-chip" data-filter="synthetic">Synthetic</button>
+      </div>
+
+      <input type="text" id="console-search-input" class="console-search-input" placeholder="Search events..." />
+
+      <div class="console-controls">
+        <button type="button" id="btn-console-copy" class="console-btn" title="Salin seluruh log ke clipboard">📋 Copy</button>
+        <button type="button" id="btn-console-clear" class="console-btn" title="Hapus riwayat log">🗑️ Clear</button>
+        <button type="button" id="btn-console-toggle-size" class="console-btn" title="Toggle tinggi console">↕️ Resize</button>
+      </div>
+    </div>
+
+    <!-- Event stream list container -->
+    <div class="console-stream" id="console-stream">
+      <!-- Event rows rendered dynamically -->
+    </div>
+  </footer>
 </body>
 </html>
