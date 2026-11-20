@@ -7,10 +7,10 @@ HTML_PATH = os.path.join(os.path.dirname(__file__), "..", "index.html")
 with open(HTML_PATH, "r", encoding="utf-8") as f:
     HTML_CONTENT = f.read()
 
-# Test 4: Zone 2 Web Component & Shadow DOM
-assert 'customElements.define('sandbox-shadow-card'' in HTML_CONTENT, "Missing customElements definition"
-assert 'attachShadow({ mode: 'open' })' in HTML_CONTENT, "Missing open shadow root attachment"
-assert 'data-qa="shadow-inside-btn"' in HTML_CONTENT, "Missing shadow internal button"
-assert 'data-qa="shadow-inside-input"' in HTML_CONTENT, "Missing shadow internal input"
-assert 'btn-probe-shadow' in HTML_CONTENT, "Missing shadow probe button"
-print("✓ Test 4 Passed: Open Shadow DOM Web Component contracts verified")
+# Test 5: Zone 2 Sandboxed Iframe & postMessage
+assert 'id="sandbox-iframe"' in HTML_CONTENT, "Missing sandbox iframe"
+assert 'sandbox="allow-scripts allow-forms allow-same-origin"' in HTML_CONTENT, "Missing iframe sandbox permissions"
+assert 'postMessage' in HTML_CONTENT, "Missing postMessage inter-frame telemetry"
+assert 'SANDBOX_IFRAME' in HTML_CONTENT, "Missing iframe contract identifier"
+assert 'btn-probe-iframe' in HTML_CONTENT, "Missing iframe probe button"
+print("✓ Test 5 Passed: Iframe isolation and postMessage bridge verified")
