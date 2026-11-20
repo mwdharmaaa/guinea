@@ -1969,6 +1969,198 @@
         payload: { username: user, timestamp: new Date().toISOString() }
       }, '*');
     });
+    QASandbox.Zones.AsyncSPA = (function() {
+      let timerId = null;
+      let animFrameId = null;
+      let isDelayActive = false;
+      const DELAY_MS = 3000;
+
+      function startDelay() {
+        if (isDelayActive) return;
+        isDelayActive = true;
+
+        const btnTrigger = document.getElementById('btn-trigger-delay');
+        const btnReset = document.getElementById('btn-reset-delay');
+        const statusText = document.getElementById('delay-status-text');
+        const progressContainer = document.getElementById('delay-progress-container');
+        const progressBar = document.getElementById('delay-progress-bar');
+        const countdownLabel = document.getElementById('delay-countdown-label');
+        const secretSlot = document.getElementById('secret-target-slot');
+
+        btnTrigger.disabled = true;
+        btnReset.style.display = 'none';
+        progressContainer.style.display = 'block';
+        secretSlot.innerHTML = '';
+        statusText.textContent = 'Memuat... Tunggu 3 detik!';
+        statusText.style.color = '#38bdf8';
+
+        const startTime = performance.now();
+
+        function updateProgress(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / DELAY_MS, 1);
+          const remainingSec = Math.max(0, (DELAY_MS - elapsed) / 1000).toFixed(1);
+
+          progressBar.style.width = `${progress * 100}%`;
+          countdownLabel.textContent = `${remainingSec}s`;
+
+          if (progress < 1) {
+            animFrameId = requestAnimationFrame(updateProgress);
+          }
+        }
+        animFrameId = requestAnimationFrame(updateProgress);
+
+        QASandbox.Logger.logDirect('INFO', 'Pemuatan data tertunda 3000ms dimulai...', btnTrigger, true, { durationMs: DELAY_MS });
+
+        timerId = setTimeout(() => {
+          cancelAnimationFrame(animFrameId);
+          isDelayActive = false;
+          progressBar.style.width = '100%';
+          countdownLabel.textContent = '0.0s';
+          statusText.textContent = '✓ Data Berhasil Dimuat (3000ms tepat)';
+          statusText.style.color = '#34d399';
+          btnReset.style.display = 'inline-block';
+
+          renderSecretButton();
+        }, DELAY_MS);
+      }
+
+      function renderSecretButton() {
+        const slot = document.getElementById('secret-target-slot');
+        slot.innerHTML = `
+          <div class="secret-box" id="secret-box-wrapper">
+            <div>
+              <span class="challenge-badge badge-emerald">Target Siap</span>
+              <span style="font-size: 11.5px; color: var(--text-muted); margin-left: 6px;">Elemen muncul setelah 3 detik</span>
+            </div>
+            <button 
+              type="button" 
+              id="secret-target-btn" 
+              data-qa="secret-target-btn" 
+              class="btn-secret pulse-glow"
+            >
+              🎯 Klik Tombol Rahasia!
+            </button>
+          </div>
+        `;
+
+        const secretBtn = document.getElementById('secret-target-btn');
+        secretBtn.addEventListener('click', (e) => {
+          secretBtn.textContent = '🎉 SUKSES DIKLIK!';
+          secretBtn.classList.remove('pulse-glow');
+          secretBtn.classList.add('btn-clicked');
+
+          QASandbox.Logger.logDirect('SUCCESS', '🎯 Tombol Rahasia berhasil diklik!', secretBtn, e.isTrusted, {
+            elementId: secretBtn.id,
+            timestamp: new Date().toISOString()
+          });
+        });
+      }
+
+      function resetState() {
+        clearTimeout(timerId);
+        cancelAnimationFrame(animFrameId);
+        isDelayActive = false;
+
+        const btnTrigger = document.getElementById('btn-trigger-delay');
+        const btnReset = document.getElementById('btn-reset-delay');
+        const statusText = document.getElementById('delay-status-text');
+        const progressContainer = document.getElementById('delay-progress-container');
+        const progressBar = document.getElementById('delay-progress-bar');
+        const secretSlot = document.getElementById('secret-target-slot');
+
+        btnTrigger.disabled = false;
+        btnReset.style.display = 'none';
+        progressContainer.style.display = 'none';
+        progressBar.style.width = '0%';
+        secretSlot.innerHTML = '';
+        statusText.textContent = 'Status: Idle (Belum dimulai)';
+        statusText.style.color = 'var(--text-muted)';
+      }
+
+      // SPA Navigation
+      const routes = {
+        dashboard: {
+          title: 'Dashboard Ringkasan',
+          html: `<div class="metrics-grid">
+            <div class="metric-card"><span class="m-val">5</span><span class="m-lbl">Tantangan Aktif</span></div>
+            <div class="metric-card"><span class="m-val" id="metric-dom-nodes">...</span><span class="m-lbl">DOM Nodes</span></div>
+            <div class="metric-card"><span class="m-val" style="color:#34d399;">Online</span><span class="m-lbl">Extension Detector</span></div>
+          </div>`
+        },
+        analytics: {
+          title: 'Extension Analytics',
+          html: `<div style="font-size: 12px; color: var(--text-muted);">
+            <p>Latensi Event Loop: <b style="color:#38bdf8;">~0.8ms</b></p>
+            <p>MutationObserver Latency: <b style="color:#34d399;">&lt;5ms</b></p>
+            <p>Single Page Virtual Views: Aktif & Terverifikasi</p>
+          </div>`
+        },
+        settings: {
+          title: 'Pengaturan Sandbox',
+          html: `<div style="font-size: 12px; color: var(--text-muted);">
+            <label style="display:flex; align-items:center; gap:6px;">
+              <input type="checkbox" checked /> Auto-scroll Event Console
+            </label>
+          </div>`
+        }
+      };
+
+      function navigateTo(routeKey, updateHistory = true) {
+        if (!routes[routeKey]) routeKey = 'dashboard';
+
+        document.querySelectorAll('.spa-tab').forEach(tab => {
+          const match = tab.getAttribute('data-route') === routeKey;
+          tab.classList.toggle('active', match);
+          tab.setAttribute('aria-selected', match ? 'true' : 'false');
+        });
+
+        const routeHash = `#/spa/${routeKey}`;
+        const urlEl = document.getElementById('spa-current-url');
+        if (urlEl) urlEl.textContent = routeHash;
+
+        if (updateHistory) {
+          window.history.pushState({ spaRoute: routeKey }, routes[routeKey].title, routeHash);
+        }
+
+        const viewport = document.getElementById('spa-view-viewport');
+        if (viewport) {
+          viewport.innerHTML = routes[routeKey].html;
+          const nodeCounter = document.getElementById('metric-dom-nodes');
+          if (nodeCounter) nodeCounter.textContent = document.getElementsByTagName('*').length;
+        }
+
+        QASandbox.Logger.logDirect('NAV', `SPA Navigated to [${routeKey}]`, null, true, {
+          route: routeKey,
+          urlHash: routeHash
+        });
+      }
+
+      function init() {
+        const btnTrigger = document.getElementById('btn-trigger-delay');
+        const btnReset = document.getElementById('btn-reset-delay');
+        if (btnTrigger) btnTrigger.addEventListener('click', startDelay);
+        if (btnReset) btnReset.addEventListener('click', resetState);
+
+        document.querySelectorAll('.spa-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            navigateTo(tab.getAttribute('data-route'), true);
+          });
+        });
+
+        window.addEventListener('popstate', (e) => {
+          const hash = window.location.hash;
+          const match = hash.match(/#\/spa\/([a-z0-9_-]+)/i);
+          const targetRoute = (e.state && e.state.spaRoute) || (match ? match[1] : 'dashboard');
+          navigateTo(targetRoute, false);
+        });
+
+        navigateTo('dashboard', false);
+      }
+
+      return { init, startDelay, resetState, navigateTo };
+    })();
+
   </script>
 </body>
 </html>`;
