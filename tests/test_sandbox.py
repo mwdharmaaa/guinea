@@ -7,10 +7,11 @@ HTML_PATH = os.path.join(os.path.dirname(__file__), "..", "index.html")
 with open(HTML_PATH, "r", encoding="utf-8") as f:
     HTML_CONTENT = f.read()
 
-# Test 7: Zone 3 SPA Navigation
-assert 'history.pushState' in HTML_CONTENT, "Missing history.pushState routing"
-assert 'popstate' in HTML_CONTENT, "Missing popstate back/forward listener"
-assert 'data-route="dashboard"' in HTML_CONTENT, "Missing dashboard SPA tab"
-assert 'data-route="analytics"' in HTML_CONTENT, "Missing analytics SPA tab"
-assert 'data-route="settings"' in HTML_CONTENT, "Missing settings SPA tab"
-print("✓ Test 7 Passed: SPA client navigation without reload verified")
+# Test 8: Zone 4 Custom Combobox (No native select)
+assert '<select' not in HTML_CONTENT, "Prohibited native <select> found! Must use custom div"
+assert 'role="combobox"' in HTML_CONTENT, "Missing role=combobox"
+assert 'role="listbox"' in HTML_CONTENT, "Missing role=listbox"
+assert 'role="option"' in HTML_CONTENT, "Missing role=option"
+assert 'aria-expanded' in HTML_CONTENT, "Missing aria-expanded attribute"
+assert 'hidden-custom-role' in HTML_CONTENT, "Missing hidden input for custom role"
+print("✓ Test 8 Passed: Custom div-based ARIA combobox (0 native selects) verified")
