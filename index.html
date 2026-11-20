@@ -1471,6 +1471,113 @@
       QASandbox.Logger.extractPayload = extractPayload;
     })();
 
+    (function extendLoggerLogging() {
+      function logDirect(type, context, targetEl, isTrusted, payload) {
+        const now = new Date();
+        const timeStr = now.toTimeString().split(' ')[0] + '.' + String(now.getMilliseconds()).padStart(3, '0');
+        const selector = QASandbox.Logger.formatSelector(targetEl);
+
+        const entry = {
+          id: ++QASandbox.Logger.logCounter || (QASandbox.Logger.logCounter = 1),
+          time: timeStr,
+          type: type.toLowerCase(),
+          context: context,
+          selector: selector,
+          targetEl: targetEl,
+          isTrusted: typeof isTrusted === 'boolean' ? isTrusted : true,
+          payload: payload || {}
+        };
+
+        const logs = QASandbox.Logger.getLogs();
+        logs.push(entry);
+        if (logs.length > 250) logs.shift();
+
+        const countEl = document.getElementById('console-event-counter');
+        if (countEl) countEl.textContent = `${logs.length} events`;
+
+        renderConsoleEntry(entry);
+      }
+
+      function logEvent(e, options = {}) {
+        const path = e.composedPath ? e.composedPath() : [];
+        const isInsideConsole = path.some(el => el && el.id === 'event-console');
+        if (isInsideConsole) return;
+
+        const directTarget = options.directTarget || (path.length > 0 ? path[0] : e.target);
+        let context = options.context || 'Main DOM';
+
+        if (directTarget && directTarget.getRootNode && directTarget.getRootNode() instanceof ShadowRoot) {
+          context = 'Shadow DOM';
+        } else if (directTarget && directTarget.ownerDocument && directTarget.ownerDocument !== document) {
+          context = 'Iframe';
+        }
+
+        const isTrusted = typeof e.isTrusted === 'boolean' ? e.isTrusted : true;
+        const payload = options.customPayload || QASandbox.Logger.extractPayload(e);
+
+        logDirect(e.type, context, directTarget, isTrusted, payload);
+      }
+
+      function renderConsoleEntry(entry) {
+        const stream = document.getElementById('console-stream');
+        if (!stream) return;
+
+        // Check filter
+        const activeFilter = QASandbox.Logger.activeFilter || 'all';
+        if (activeFilter === 'click' && entry.type !== 'click') return;
+        if (activeFilter === 'input' && entry.type !== 'input' && entry.type !== 'change') return;
+        if (activeFilter === 'key' && !entry.type.startsWith('key')) return;
+        if (activeFilter === 'trusted' && !entry.isTrusted) return;
+        if (activeFilter === 'synthetic' && entry.isTrusted) return;
+
+        const row = document.createElement('div');
+        row.className = 'console-entry';
+        row.dataset.id = entry.id;
+
+        let typeColor = 'var(--text-main)';
+        if (entry.type === 'click') typeColor = '#60a5fa';
+        else if (entry.type === 'input') typeColor = '#34d399';
+        else if (entry.type.startsWith('key')) typeColor = '#c084fc';
+        else if (entry.type.includes('fail') || entry.type.includes('error')) typeColor = '#f87171';
+
+        const trustBadge = entry.isTrusted
+          ? '<span class="entry-trust trust-badge-true">TRUSTED</span>'
+          : '<span class="entry-trust trust-badge-false">SYNTHETIC</span>';
+
+        row.innerHTML = `
+          <span class="entry-time">${entry.time}</span>
+          <span class="entry-type" style="color: ${typeColor}">${entry.type}</span>
+          <span class="entry-context">[${entry.context}]</span>
+          <span class="entry-target" title="${entry.selector}">${entry.selector}</span>
+          <span class="entry-payload">${JSON.stringify(entry.payload)}</span>
+          ${trustBadge}
+        `;
+
+        row.addEventListener('click', () => {
+          const next = row.nextElementSibling;
+          if (next && next.classList.contains('entry-detail-box')) {
+            next.remove();
+          } else {
+            const detail = document.createElement('div');
+            detail.className = 'entry-detail-box';
+            detail.textContent = JSON.stringify(entry, null, 2);
+            row.after(detail);
+          }
+        });
+
+        stream.appendChild(row);
+        while (stream.children.length > 250) {
+          stream.removeChild(stream.firstChild);
+        }
+        stream.scrollTop = stream.scrollHeight;
+      }
+
+      QASandbox.Logger.logDirect = logDirect;
+      QASandbox.Logger.logEvent = logEvent;
+      QASandbox.Logger.renderConsoleEntry = renderConsoleEntry;
+      window.SandboxLogger = { log: logDirect };
+    })();
+
   </script>
 </body>
 </html>
