@@ -1055,6 +1055,49 @@
         </div>
       </div>
     </section>
+      <!-- Challenge 2: Shadow DOM & Iframe Zone -->
+    <section class="challenge-card" id="card-shadow-iframe" data-qa="card-shadow-iframe">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="challenge-badge badge-cyan">Tantangan 2</span>
+          <h2 class="card-title">Shadow DOM & Iframe Zone</h2>
+        </div>
+        <span class="card-subtitle">Uji penetrasi ekstensi melintasi batas dokumen & enkapsulasi</span>
+      </div>
+
+      <p class="card-description">
+        Area ini menguji apakah ekstensi browser Anda mampu mendeteksi elemen di dalam <strong>Open Shadow DOM</strong> dan berinteraksi dengan form di dalam <strong>&lt;iframe&gt;</strong>.
+      </p>
+
+      <div class="sub-zones-grid">
+        <!-- Sub-zone A: Open Shadow DOM -->
+        <div class="sub-zone-card">
+          <div class="sub-zone-title">
+            <span>Web Component (Open Shadow Root)</span>
+            <button type="button" id="btn-probe-shadow" class="btn-sm">🔍 Probe shadowRoot</button>
+          </div>
+          <!-- Custom Element Host -->
+          <sandbox-shadow-card id="shadow-host-component" data-qa="shadow-host-component"></sandbox-shadow-card>
+          <div id="shadow-probe-result" class="probe-result-box">Status probe: Siap</div>
+        </div>
+
+        <!-- Sub-zone B: Iframe Container -->
+        <div class="sub-zone-card">
+          <div class="sub-zone-title">
+            <span>Embedded &lt;iframe&gt; Form</span>
+            <button type="button" id="btn-probe-iframe" class="btn-sm">🔍 Probe contentDocument</button>
+          </div>
+          <iframe 
+            id="sandbox-iframe"
+            data-qa="sandbox-iframe"
+            sandbox="allow-scripts allow-forms allow-same-origin"
+            class="sandbox-iframe-element"
+            title="Sandboxed Frame"
+          ></iframe>
+          <div id="iframe-probe-result" class="probe-result-box">Status probe: Menunggu interaksi iframe...</div>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>
