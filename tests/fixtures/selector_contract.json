@@ -1,0 +1,1067 @@
+{
+  "$schema": "./contract_schema.json",
+  "contractVersion": "2.0.0",
+  "fixtureVersion": "1.0.0",
+  "productName": "Northstar Workspace",
+  "document": {
+    "entrypoint": "index.html",
+    "protocol": "file://",
+    "buildStepRequired": false,
+    "externalNetwork": false,
+    "persistentStorage": false,
+    "localOnly": true,
+    "contentScript": {
+      "id": "product-content",
+      "type": "application/json",
+      "fixture": "tests/fixtures/product_content.json",
+      "parity": "identical",
+      "parityTest": "tests/test_sandbox.py"
+    }
+  },
+  "routeNames": ["dashboard", "analytics", "settings", "unknown"],
+  "canonicalUrls": ["#/dashboard", "#/analytics", "#/settings", "#/<unknown>"],
+  "routeTitles": {
+    "dashboard": "Dashboard - Northstar Workspace",
+    "analytics": "Analytics - Northstar Workspace",
+    "settings": "Settings - Northstar Workspace",
+    "unknown": "Page not found - Northstar Workspace"
+  },
+  "routes": {
+    "dashboard": {
+      "route": "dashboard",
+      "hash": "#/dashboard",
+      "url": "index.html#/dashboard",
+      "title": "Dashboard - Northstar Workspace",
+      "view": "dashboard",
+      "heading": "Overview",
+      "params": {},
+      "navItemId": "nav-dashboard",
+      "announcement": "Dashboard - Northstar Workspace"
+    },
+    "analytics": {
+      "route": "analytics",
+      "hash": "#/analytics",
+      "url": "index.html#/analytics",
+      "title": "Analytics - Northstar Workspace",
+      "view": "analytics",
+      "heading": "Analytics",
+      "params": {},
+      "navItemId": "nav-analytics",
+      "announcement": "Analytics - Northstar Workspace"
+    },
+    "settings": {
+      "route": "settings",
+      "hash": "#/settings",
+      "url": "index.html#/settings",
+      "title": "Settings - Northstar Workspace",
+      "view": "settings",
+      "heading": "Settings",
+      "params": {},
+      "navItemId": "nav-settings",
+      "announcement": "Settings - Northstar Workspace"
+    },
+    "unknown": {
+      "route": "unknown",
+      "hash": "#/<unknown>",
+      "url": "index.html#/<unknown>",
+      "title": "Page not found - Northstar Workspace",
+      "view": "unknown",
+      "heading": "We could not find that page",
+      "params": {},
+      "navItemId": null,
+      "announcement": "Page not found - Northstar Workspace"
+    }
+  },
+  "defaultRoute": "dashboard",
+  "fallbackRoute": "unknown",
+  "activeNav": {
+    "attribute": "aria-current",
+    "value": "page",
+    "absentValue": null,
+    "classToken": "is-active",
+    "container": {
+      "element": "nav",
+      "role": "navigation",
+      "selector": "header nav",
+      "accessibleName": "Primary"
+    },
+    "items": [
+      {
+        "route": "dashboard",
+        "label": "Dashboard",
+        "hash": "#/dashboard",
+        "dataQa": "nav-dashboard",
+        "selector": "[data-qa=\"nav-dashboard\"]",
+        "textSelector": "header nav a[href=\"#/dashboard\"]"
+      },
+      {
+        "route": "analytics",
+        "label": "Analytics",
+        "hash": "#/analytics",
+        "dataQa": "nav-analytics",
+        "selector": "[data-qa=\"nav-analytics\"]",
+        "textSelector": "header nav a[href=\"#/analytics\"]"
+      },
+      {
+        "route": "settings",
+        "label": "Settings",
+        "hash": "#/settings",
+        "dataQa": "nav-settings",
+        "selector": "[data-qa=\"nav-settings\"]",
+        "textSelector": "header nav a[href=\"#/settings\"]"
+      }
+    ],
+    "expectations": {
+      "exactlyOneActive": true,
+      "activeMatchesRoute": true,
+      "unknownRouteHasNoActiveItem": true,
+      "activeRemovesFromOtherItems": true
+    }
+  },
+  "historyState": {
+    "shape": {
+      "route": "string",
+      "params": "object",
+      "enteredAt": "number"
+    },
+    "requiredKeys": ["route", "params", "enteredAt"],
+    "paramsDefault": {},
+    "enteredAtType": "epoch-milliseconds",
+    "pushState": "history.pushState({route,params,enteredAt}, '', '#/<route>')",
+    "pushStateMethod": "history.pushState",
+    "resolvers": ["popstate", "hashchange"],
+    "fallback": "location.hash",
+    "fallbackOrder": ["pushState", "location.hash"],
+    "fallbackRebuildsState": true,
+    "mirror": "window.__QA_ROUTE_STATE",
+    "mirrorKeys": ["route", "params", "enteredAt"],
+    "mirrorUpdatedOn": ["initial-load", "pushState", "popstate", "hashchange", "fallback"],
+    "unknownRouteParamKey": "path"
+  },
+  "routeAnnouncer": {
+    "id": "route-announcer",
+    "selector": "#route-announcer",
+    "role": "status",
+    "ariaLive": "polite",
+    "ariaAtomic": true,
+    "heading": {
+      "id": "route-heading",
+      "selector": "#route-heading",
+      "element": "h1",
+      "tabindex": -1,
+      "focusOnRouteChange": true,
+      "count": 1
+    },
+    "announceTemplate": "{title}",
+    "announceOn": ["pushState", "popstate", "hashchange", "initial-load"]
+  },
+  "skipLink": {
+    "selector": "[data-qa=\"skip-link\"]",
+    "href": "#main-content",
+    "label": "Skip to main content",
+    "targetId": "main-content",
+    "firstFocusableInDocument": true
+  },
+  "landmarks": {
+    "banner": { "element": "header", "role": "banner", "selector": "body > header", "count": 1 },
+    "navigation": { "element": "nav", "role": "navigation", "selector": "header nav", "accessibleName": "Primary", "count": 1 },
+    "main": { "element": "main", "role": "main", "selector": "main#main-content", "id": "main-content", "count": 1 },
+    "complementary": { "element": "aside", "role": "complementary", "selector": "aside#qa-drawer", "id": "qa-drawer", "count": 1, "defaultHidden": true },
+    "contentinfo": { "element": "footer", "role": "contentinfo", "selector": "body > footer", "count": 1 }
+  },
+  "selectors": {
+    "dynamicTargetButton": {
+      "css": "[data-qa=\"dynamic-target-btn\"]",
+      "dataQa": "dynamic-target-btn",
+      "element": "button",
+      "count": 1,
+      "boundary": "document",
+      "availability": { "window": "always" },
+      "attributes": { "type": "button", "id": "regenerated", "class": "regenerated" },
+      "required": true
+    },
+    "dynamicTargetInput": {
+      "css": "[data-qa=\"dynamic-target-input\"]",
+      "dataQa": "dynamic-target-input",
+      "element": "input",
+      "count": 1,
+      "boundary": "document",
+      "availability": { "window": "always" },
+      "attributes": { "type": "text", "id": "regenerated", "class": "regenerated" },
+      "required": true
+    },
+    "secretTargetSlot": {
+      "css": "[data-qa=\"secret-target-slot\"]",
+      "dataQa": "secret-target-slot",
+      "id": "secret-target-slot",
+      "element": "div",
+      "count": 1,
+      "boundary": "document",
+      "availability": { "window": "always" },
+      "reserved": true,
+      "positioning": "out-of-flow",
+      "required": true
+    },
+    "secretTargetButton": {
+      "css": "#secret-target-btn",
+      "id": "secret-target-btn",
+      "element": "button",
+      "count": 1,
+      "boundary": "document",
+      "availability": {
+        "window": "after",
+        "afterMs": 3000,
+        "timingKey": "secretInjectionMs",
+        "toleranceKey": "timingToleranceMs",
+        "injections": 1,
+        "beforeWindow": "absent",
+        "mount": "[data-qa=\"secret-target-slot\"]",
+        "layoutShift": "none"
+      },
+      "required": true
+    },
+    "shadowHost": {
+      "css": "[data-qa=\"shadow-host-component\"]",
+      "dataQa": "shadow-host-component",
+      "id": "shadow-host-component",
+      "element": "sandbox-shadow-card",
+      "count": 1,
+      "boundary": "document",
+      "availability": { "window": "always" },
+      "shadowRoot": "open",
+      "required": true
+    },
+    "shadowInternalButton": {
+      "css": "[data-qa=\"shadow-inside-btn\"]",
+      "dataQa": "shadow-inside-btn",
+      "id": "shadow-inside-btn",
+      "element": "button",
+      "count": 1,
+      "boundary": "shadowRoot",
+      "parent": "shadowHost",
+      "availability": { "window": "always" },
+      "required": true
+    },
+    "shadowInternalInput": {
+      "css": "[data-qa=\"shadow-inside-input\"]",
+      "dataQa": "shadow-inside-input",
+      "id": "shadow-inside-input",
+      "element": "input",
+      "count": 1,
+      "boundary": "shadowRoot",
+      "parent": "shadowHost",
+      "availability": { "window": "always" },
+      "required": true
+    },
+    "sandboxIframe": {
+      "css": "[data-qa=\"sandbox-iframe\"]",
+      "dataQa": "sandbox-iframe",
+      "id": "sandbox-iframe",
+      "element": "iframe",
+      "count": 1,
+      "boundary": "document",
+      "availability": { "window": "always" },
+      "sandboxAttribute": "allow-scripts allow-forms allow-same-origin",
+      "required": true
+    },
+    "iframeForm": {
+      "css": "#iframe-form",
+      "id": "iframe-form",
+      "dataQa": "iframe-form",
+      "element": "form",
+      "count": 1,
+      "boundary": "iframe",
+      "parent": "sandboxIframe",
+      "availability": { "window": "always" },
+      "required": true
+    },
+    "iframeUserInput": {
+      "css": "[data-qa=\"iframe-user-input\"]",
+      "dataQa": "iframe-user-input",
+      "id": "iframe-user",
+      "element": "input",
+      "count": 1,
+      "boundary": "iframe",
+      "parent": "sandboxIframe",
+      "availability": { "window": "always" },
+      "required": true
+    },
+    "iframeSubmitButton": {
+      "css": "[data-qa=\"iframe-submit-btn\"]",
+      "dataQa": "iframe-submit-btn",
+      "id": "iframe-submit-btn",
+      "element": "button",
+      "count": 1,
+      "boundary": "iframe",
+      "parent": "sandboxIframe",
+      "availability": { "window": "always" },
+      "required": true
+    },
+    "profileForm": {
+      "css": "[data-qa=\"profile-form\"]",
+      "dataQa": "profile-form",
+      "element": "form",
+      "count": 1,
+      "boundary": "route:settings",
+      "availability": { "window": "always", "visibleOnRoutes": ["settings"] },
+      "required": true
+    },
+    "profileName": {
+      "css": "[data-qa=\"profile-name\"]",
+      "dataQa": "profile-name",
+      "element": "input",
+      "count": 1,
+      "boundary": "route:settings",
+      "availability": { "window": "always", "visibleOnRoutes": ["settings"] },
+      "required": true
+    },
+    "profileEmail": {
+      "css": "[data-qa=\"profile-email\"]",
+      "dataQa": "profile-email",
+      "element": "input",
+      "count": 1,
+      "boundary": "route:settings",
+      "availability": { "window": "always", "visibleOnRoutes": ["settings"] },
+      "required": true
+    },
+    "profileSubmit": {
+      "css": "[data-qa=\"profile-submit\"]",
+      "dataQa": "profile-submit",
+      "element": "button",
+      "count": 1,
+      "boundary": "route:settings",
+      "availability": { "window": "always", "visibleOnRoutes": ["settings"] },
+      "required": true
+    },
+    "formStatus": {
+      "css": "[data-qa=\"form-status\"]",
+      "dataQa": "form-status",
+      "element": "div",
+      "count": 1,
+      "boundary": "route:settings",
+      "availability": { "window": "always", "visibleOnRoutes": ["settings"] },
+      "role": "status",
+      "ariaLive": "polite",
+      "ariaAttributes": ["aria-live"],
+      "required": true
+    },
+    "eventLog": {
+      "css": "#event-log",
+      "id": "event-log",
+      "dataQa": "event-log",
+      "element": "section",
+      "count": 1,
+      "boundary": "document",
+      "availability": { "window": "always", "defaultHidden": true, "hiddenAttribute": "hidden", "reveal": ["qa"] },
+      "role": "log",
+      "ariaLive": "polite",
+      "required": true
+    },
+    "eventLogRow": {
+      "css": "[data-qa=\"event-log-row\"]",
+      "dataQa": "event-log-row",
+      "element": "li",
+      "count": { "min": 0, "max": 250 },
+      "boundary": "eventLog",
+      "availability": { "window": "always", "defaultHidden": true, "hiddenAttribute": "hidden", "reveal": ["qa"] },
+      "required": true
+    },
+    "eventLogFilterChannel": {
+      "css": "#event-log-filter-channel",
+      "id": "event-log-filter-channel",
+      "dataQa": "event-log-filter-channel",
+      "element": "any",
+      "count": 1,
+      "boundary": "eventLog",
+      "availability": { "window": "always", "defaultHidden": true, "hiddenAttribute": "hidden", "reveal": ["qa"] },
+      "accessibleName": "Filter by channel",
+      "required": true
+    },
+    "eventLogSearch": {
+      "css": "#event-log-search",
+      "id": "event-log-search",
+      "dataQa": "event-log-search",
+      "element": "input",
+      "count": 1,
+      "boundary": "eventLog",
+      "availability": { "window": "always", "defaultHidden": true, "hiddenAttribute": "hidden", "reveal": ["qa"] },
+      "accessibleName": "Search events",
+      "required": true
+    },
+    "eventLogCopy": {
+      "css": "#event-log-copy",
+      "id": "event-log-copy",
+      "dataQa": "event-log-copy",
+      "element": "button",
+      "count": 1,
+      "boundary": "eventLog",
+      "availability": { "window": "always", "defaultHidden": true, "hiddenAttribute": "hidden", "reveal": ["qa"] },
+      "accessibleName": "Copy events",
+      "required": true
+    },
+    "eventLogSizeToggle": {
+      "css": "#event-log-size-toggle",
+      "id": "event-log-size-toggle",
+      "dataQa": "event-log-size-toggle",
+      "element": "button",
+      "count": 1,
+      "boundary": "eventLog",
+      "availability": { "window": "always", "defaultHidden": true, "hiddenAttribute": "hidden", "reveal": ["qa"] },
+      "accessibleName": "Resize activity stream",
+      "ariaPressed": { "true": "expanded", "false": "compact" },
+      "required": true
+    },
+    "qaDrawer": {
+      "css": "[data-qa=\"qa-drawer\"]",
+      "dataQa": "qa-drawer",
+      "id": "qa-drawer",
+      "element": "aside",
+      "count": 1,
+      "boundary": "document",
+      "availability": { "window": "always", "defaultHidden": true, "hiddenAttribute": "hidden", "reveal": ["qa"] },
+      "role": "complementary",
+      "required": true
+    },
+    "qaDrawerClose": {
+      "css": "[data-qa=\"qa-drawer-close\"]",
+      "dataQa": "qa-drawer-close",
+      "id": "qa-drawer-close",
+      "element": "button",
+      "count": 1,
+      "boundary": "qaDrawer",
+      "availability": { "window": "always", "defaultHidden": true, "hiddenAttribute": "hidden", "reveal": ["qa"] },
+      "accessibleName": "Close diagnostics",
+      "required": true
+    },
+    "modal": {
+      "css": "#demo-modal",
+      "id": "demo-modal",
+      "element": "div",
+      "count": 1,
+      "boundary": "document",
+      "availability": { "window": "on-open", "defaultHidden": true },
+      "role": "dialog",
+      "ariaModal": "true",
+      "ariaAttributes": ["aria-modal", "aria-labelledby"],
+      "required": true
+    },
+    "modalTitle": {
+      "css": "#demo-modal-title",
+      "id": "demo-modal-title",
+      "element": "h2",
+      "count": 1,
+      "boundary": "modal",
+      "availability": { "window": "on-open", "defaultHidden": true },
+      "required": true
+    },
+    "modalClose": {
+      "css": "#demo-modal-close",
+      "id": "demo-modal-close",
+      "dataQa": "demo-modal-close",
+      "element": "button",
+      "count": 1,
+      "boundary": "modal",
+      "availability": { "window": "on-open", "defaultHidden": true },
+      "resolvers": ["#demo-modal-close", "[data-qa=\"demo-modal-close\"]"],
+      "accessibleName": "Close dialog",
+      "initialFocus": true,
+      "required": true
+    },
+    "modalDismiss": {
+      "css": "#demo-modal-dismiss",
+      "id": "demo-modal-dismiss",
+      "dataQa": "demo-modal-dismiss",
+      "element": "button",
+      "count": 1,
+      "boundary": "modal",
+      "availability": { "window": "on-open", "defaultHidden": true },
+      "resolvers": ["#demo-modal-dismiss", "[data-qa=\"demo-modal-dismiss\"]", "#chaos-modal-dismiss-btn"],
+      "accessibleName": "Dismiss",
+      "required": true
+    },
+    "trustInput": {
+      "css": "[data-qa=\"genuine-username-input\"]",
+      "dataQa": "genuine-username-input",
+      "id": "genuine-username-input",
+      "element": "input",
+      "count": 1,
+      "boundary": "route:settings",
+      "availability": { "window": "always", "visibleOnRoutes": ["settings"] },
+      "required": true
+    },
+    "comboboxTrigger": {
+      "css": "#custom-role-combobox",
+      "id": "custom-role-combobox",
+      "element": "div",
+      "count": 1,
+      "boundary": "route:settings",
+      "availability": { "window": "always", "visibleOnRoutes": ["settings"] },
+      "role": "combobox",
+      "required": true
+    },
+    "comboboxListbox": {
+      "css": "#custom-role-listbox",
+      "id": "custom-role-listbox",
+      "element": "ul",
+      "count": 1,
+      "boundary": "route:settings",
+      "availability": { "window": "always", "visibleOnRoutes": ["settings"] },
+      "role": "listbox",
+      "required": true
+    },
+    "comboboxOption": {
+      "css": "#custom-role-listbox [role=\"option\"]",
+      "element": "li",
+      "count": { "min": 4, "max": 4 },
+      "boundary": "comboboxListbox",
+      "availability": { "window": "always", "visibleOnRoutes": ["settings"] },
+      "role": "option",
+      "required": true
+    },
+    "comboboxValueInput": {
+      "css": "#hidden-custom-role",
+      "id": "hidden-custom-role",
+      "element": "input",
+      "count": 1,
+      "boundary": "route:settings",
+      "availability": { "window": "always", "visibleOnRoutes": ["settings"] },
+      "attributes": { "type": "hidden" },
+      "required": true
+    },
+    "clickShield": {
+      "css": "[data-qa=\"click-shield\"]",
+      "dataQa": "click-shield",
+      "id": "chaos-click-shield",
+      "element": "div",
+      "count": 1,
+      "boundary": "document",
+      "availability": { "window": "on-chaos-action", "defaultHidden": true },
+      "resolvers": ["[data-qa=\"click-shield\"]", "#chaos-click-shield"],
+      "required": true
+    }
+  },
+  "ids": {
+    "secret-target-btn": "#secret-target-btn",
+    "secret-target-slot": "#secret-target-slot",
+    "shadow-host-component": "#shadow-host-component",
+    "shadow-inside-btn": "#shadow-inside-btn",
+    "shadow-inside-input": "#shadow-inside-input",
+    "sandbox-iframe": "#sandbox-iframe",
+    "iframe-form": "#iframe-form",
+    "iframe-user": "#iframe-user",
+    "iframe-submit-btn": "#iframe-submit-btn",
+    "event-log": "#event-log",
+    "event-log-filter-channel": "#event-log-filter-channel",
+    "event-log-search": "#event-log-search",
+    "event-log-copy": "#event-log-copy",
+    "event-log-size-toggle": "#event-log-size-toggle",
+    "qa-drawer": "#qa-drawer",
+    "qa-drawer-close": "#qa-drawer-close",
+    "qa-drawer-title": "#qa-drawer-title",
+    "demo-modal": "#demo-modal",
+    "demo-modal-title": "#demo-modal-title",
+    "demo-modal-close": "#demo-modal-close",
+    "demo-modal-dismiss": "#demo-modal-dismiss",
+    "route-heading": "#route-heading",
+    "route-announcer": "#route-announcer",
+    "main-content": "#main-content",
+    "genuine-username-input": "#genuine-username-input",
+    "custom-role-combobox": "#custom-role-combobox",
+    "custom-role-listbox": "#custom-role-listbox",
+    "hidden-custom-role": "#hidden-custom-role",
+    "btn-chaos-popup": "#btn-chaos-popup",
+    "btn-chaos-mutate": "#btn-chaos-mutate",
+    "btn-chaos-overlap": "#btn-chaos-overlap",
+    "chaos-click-shield": "#chaos-click-shield"
+  },
+  "dataQa": {
+    "dynamic-target-btn": "[data-qa=\"dynamic-target-btn\"]",
+    "dynamic-target-input": "[data-qa=\"dynamic-target-input\"]",
+    "secret-target-slot": "[data-qa=\"secret-target-slot\"]",
+    "shadow-host-component": "[data-qa=\"shadow-host-component\"]",
+    "shadow-inside-btn": "[data-qa=\"shadow-inside-btn\"]",
+    "shadow-inside-input": "[data-qa=\"shadow-inside-input\"]",
+    "sandbox-iframe": "[data-qa=\"sandbox-iframe\"]",
+    "iframe-form": "[data-qa=\"iframe-form\"]",
+    "iframe-user-input": "[data-qa=\"iframe-user-input\"]",
+    "iframe-submit-btn": "[data-qa=\"iframe-submit-btn\"]",
+    "profile-form": "[data-qa=\"profile-form\"]",
+    "profile-name": "[data-qa=\"profile-name\"]",
+    "profile-email": "[data-qa=\"profile-email\"]",
+    "profile-submit": "[data-qa=\"profile-submit\"]",
+    "form-status": "[data-qa=\"form-status\"]",
+    "event-log": "#event-log",
+    "event-log-row": "[data-qa=\"event-log-row\"]",
+    "event-log-filter-channel": "#event-log-filter-channel",
+    "event-log-search": "#event-log-search",
+    "event-log-copy": "#event-log-copy",
+    "event-log-size-toggle": "#event-log-size-toggle",
+    "qa-drawer": "[data-qa=\"qa-drawer\"]",
+    "qa-drawer-close": "[data-qa=\"qa-drawer-close\"]",
+    "qa-action-popup": "[data-qa=\"qa-action-popup\"]",
+    "qa-action-mutate": "[data-qa=\"qa-action-mutate\"]",
+    "qa-action-shield": "[data-qa=\"qa-action-shield\"]",
+    "click-shield": "[data-qa=\"click-shield\"]",
+    "skip-link": "[data-qa=\"skip-link\"]",
+    "genuine-username-input": "[data-qa=\"genuine-username-input\"]"
+  },
+  "roles": {
+    "navigation": { "role": "navigation", "accessibleName": "Primary", "selector": "header nav" },
+    "main": { "role": "main", "selector": "main#main-content" },
+    "complementary": { "role": "complementary", "selector": "[data-qa=\"qa-drawer\"]" },
+    "banner": { "role": "banner", "selector": "body > header" },
+    "contentinfo": { "role": "contentinfo", "selector": "body > footer" },
+    "combobox": { "role": "combobox", "selector": "#custom-role-combobox" },
+    "listbox": { "role": "listbox", "selector": "#custom-role-listbox" },
+    "option": { "role": "option", "selector": "#custom-role-listbox [role=\"option\"]" },
+    "dialog": { "role": "dialog", "selector": "#demo-modal", "ariaModal": "true", "ariaLabelledby": "demo-modal-title" },
+    "log": { "role": "log", "selector": "#event-log", "ariaLive": "polite" },
+    "formStatus": { "role": "status", "selector": "[data-qa=\"form-status\"]", "ariaLive": "polite" },
+    "routeAnnouncer": { "role": "status", "selector": "#route-announcer", "ariaLive": "polite" },
+    "skipLink": { "role": "link", "selector": "[data-qa=\"skip-link\"]", "accessibleName": "Skip to main content" }
+  },
+  "events": {
+    "shadowNodeInteract": "shadow-node-interact",
+    "shadowEventConstructor": "CustomEvent",
+    "iframeFormSubmit": "sandbox-form-submit",
+    "iframeFormAck": "sandbox-form-ack",
+    "postMessage": "message",
+    "popstate": "popstate",
+    "hashchange": "hashchange",
+    "keydown": "keydown",
+    "click": "click",
+    "input": "input",
+    "submit": "submit",
+    "pointerIntercept": "CLICK_INTERCEPTED"
+  },
+  "shadow": {
+    "customElement": "sandbox-shadow-card",
+    "definition": "customElements.define('sandbox-shadow-card', SandboxShadowCard)",
+    "tagSelector": "sandbox-shadow-card",
+    "hostSelector": "[data-qa=\"shadow-host-component\"]",
+    "mode": "open",
+    "modeAssertion": "attachShadow({ mode: 'open' })",
+    "eventName": "shadow-node-interact",
+    "eventConstructor": "CustomEvent",
+    "bubbles": true,
+    "composed": true,
+    "cancelable": false,
+    "detailKeys": ["nodeId", "action", "valueLength", "trusted"],
+    "detailShape": {
+      "nodeId": "string",
+      "action": "string",
+      "valueLength": "number",
+      "trusted": "boolean"
+    },
+    "detailRules": {
+      "valueLength": "character count only",
+      "trusted": "event.isTrusted"
+    },
+    "attribution": "composedPath()[0]"
+  },
+  "postMessage": {
+    "version": 1,
+    "versionKey": "v",
+    "envelopeKeys": ["v", "source", "type", "requestId", "payload"],
+    "sourceValues": ["parent", "sandbox-frame"],
+    "inboundTypes": ["sandbox-form-submit"],
+    "outboundTypes": ["sandbox-form-ack"],
+    "payloadKeys": {
+      "sandbox-form-submit": ["fieldName", "valueLength", "submittedAt"],
+      "sandbox-form-ack": ["requestId", "accepted", "reason"]
+    },
+    "payloadKeyUnion": ["fieldName", "valueLength", "submittedAt", "requestId", "accepted", "reason"],
+    "ackReasons": ["accepted", "validation_error", "malformed", "unexpected_source"],
+    "acceptedReason": "accepted",
+    "validationErrorReason": "validation_error",
+    "malformedReason": "malformed",
+    "unexpectedSourceReason": "unexpected_source",
+    "validation": {
+      "sourceWindowCheck": "event.source === iframe.contentWindow",
+      "validatesEnvelope": true,
+      "validatesVersion": true,
+      "validatesSource": true,
+      "validatesType": true,
+      "ignoreMalformed": true,
+      "ignoreUnexpectedSource": true,
+      "throwOnInvalid": false,
+      "wildcardTargetOrigin": false,
+      "sensitivePayload": false
+    }
+  },
+  "timing": {
+    "secretInjectionMs": 3000,
+    "modalAutoDismissMs": 8000,
+    "profileSubmitLoadingMs": 300,
+    "timingToleranceMs": 250
+  },
+  "ringBufferCapacity": 250,
+  "logChannels": ["dom", "shadow", "iframe", "route", "chaos", "error"],
+  "logEntrySchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["seq", "ts", "channel", "type", "target", "detail", "trusted"],
+    "properties": {
+      "seq": { "type": "integer", "minimum": 1 },
+      "ts": { "type": "number" },
+      "channel": { "enum": ["dom", "shadow", "iframe", "route", "chaos", "error"] },
+      "type": { "type": "string" },
+      "target": { "type": "string" },
+      "detail": { "type": "object" },
+      "trusted": { "type": "boolean" }
+    }
+  },
+  "logApi": {
+    "global": "window.__QA_LOG",
+    "methods": ["push", "subscribe", "flush", "logs"],
+    "capacity": 250,
+    "eviction": "fifo"
+  },
+  "logRedactionPolicy": {
+    "storeRawValues": false,
+    "maskFormat": "length:{n}",
+    "redactedToken": "[redacted]",
+    "allowedValueFields": ["valueLength", "noteLength", "length"],
+    "forbiddenDetailKeys": [
+      "value",
+      "rawValue",
+      "inputValue",
+      "profileName",
+      "profileEmail",
+      "trustInput",
+      "password",
+      "token",
+      "secret"
+    ],
+    "appliesTo": ["entries", "logs", "renderedRows", "copiedLogs"],
+    "attribution": "composedPath()[0]",
+    "renderRedaction": true,
+    "copyRedaction": true
+  },
+  "qa": {
+    "queryParam": "qa",
+    "queryValue": "1",
+    "shortcut": "Alt+Shift+Q",
+    "shortcutKey": "KeyQ",
+    "modifiers": { "alt": true, "shift": true, "ctrl": false, "meta": false },
+    "repeat": false,
+    "datasetKey": "qaOverlay",
+    "datasetValues": ["open", "closed"],
+    "defaultState": "closed",
+    "target": "document.documentElement",
+    "listener": "document",
+    "listenerPhase": "capture",
+    "listenerEvent": "keydown",
+    "worksFromShadowRoot": true,
+    "worksFromIframe": false,
+    "drawerSelector": "[data-qa=\"qa-drawer\"]",
+    "drawerHiddenAttribute": "hidden",
+    "surfaceMounting": "eager",
+    "closeKey": "Escape",
+    "focusOnQueryReveal": false,
+    "focusOnShortcutReveal": "first-focusable-in-drawer",
+    "focusRestore": "stored-active-element-if-connected-else-body",
+    "storedFocusFallback": "body",
+    "programmaticHandles": [
+      "window.chaos.enabled",
+      "window.chaos.actions.popup",
+      "window.chaos.actions.mutate",
+      "window.chaos.actions.shield",
+      "window.__QA_LOG",
+      "window.__QA_ROUTE_STATE",
+      "window.__QA_TRUST_ERROR_CODES"
+    ]
+  },
+  "chaos": {
+    "global": "window.chaos",
+    "enabledFlag": "enabled",
+    "defaultEnabled": false,
+    "actions": ["popup", "mutate", "shield"],
+    "callableBeforeEnabled": true,
+    "enabledSemantics": "gates-visible-controls-only",
+    "enabledOnQaOpen": true,
+    "enabledOnQaClose": false,
+    "mutationAlgorithm": "fisher-yates",
+    "mutationPreservesCardIdentity": true,
+    "popup": {
+      "action": "popup",
+      "modalSelector": "#demo-modal",
+      "autoDismissMs": 8000,
+      "timingKey": "modalAutoDismissMs",
+      "dismissOnEscape": true
+    },
+    "mutate": {
+      "action": "mutate",
+      "containerSelector": "main#main-content",
+      "stableIdentityAttribute": "data-card-id",
+      "algorithm": "fisher-yates"
+    },
+    "shield": {
+      "action": "shield",
+      "selector": "[data-qa=\"click-shield\"]",
+      "resolvers": ["[data-qa=\"click-shield\"]", "#chaos-click-shield"],
+      "intercepts": "click",
+      "telemetry": "CLICK_INTERCEPTED"
+    },
+    "controls": {
+      "popup": {
+        "id": "btn-chaos-popup",
+        "dataQa": "qa-action-popup",
+        "resolvers": ["[data-qa=\"qa-action-popup\"]", "#btn-chaos-popup"],
+        "accessibleName": "Show announcement"
+      },
+      "mutate": {
+        "id": "btn-chaos-mutate",
+        "dataQa": "qa-action-mutate",
+        "resolvers": ["[data-qa=\"qa-action-mutate\"]", "#btn-chaos-mutate"],
+        "accessibleName": "Reorder cards"
+      },
+      "shield": {
+        "id": "btn-chaos-overlap",
+        "dataQa": "qa-action-shield",
+        "resolvers": ["[data-qa=\"qa-action-shield\"]", "#btn-chaos-overlap"],
+        "accessibleName": "Arm pointer guard"
+      }
+    }
+  },
+  "trust": {
+    "global": "window.__QA_TRUST_ERROR_CODES",
+    "frozen": true,
+    "codes": {
+      "SYNTHETIC_VALUE_SETTER": "ERR_TRUST_SYNTHETIC_SETTER",
+      "UNTRUSTED_EVENT": "ERR_TRUST_UNTRUSTED_EVENT",
+      "CADENCE_VIOLATION": "ERR_TRUST_CADENCE",
+      "ACCEPTED": "OK_TRUSTED_INPUT"
+    },
+    "cadenceThresholdMs": 50,
+    "requiresIsTrusted": true,
+    "setterTrap": "HTMLInputElement.prototype.value",
+    "setterTrapProperty": "value",
+    "inputSelector": "[data-qa=\"genuine-username-input\"]",
+    "attackSimulation": {
+      "syntheticSetterButton": "#btn-hack-value",
+      "syntheticEventButton": "#btn-hack-dispatch",
+      "resolvers": {
+        "syntheticSetterButton": ["#btn-hack-value", "[data-qa=\"hack-value\"]"],
+        "syntheticEventButton": ["#btn-hack-dispatch", "[data-qa=\"hack-dispatch\"]"]
+      }
+    },
+    "events": ["keydown", "input", "beforeinput"]
+  },
+  "forms": {
+    "profile": {
+      "formSelector": "[data-qa=\"profile-form\"]",
+      "selectors": {
+        "name": "[data-qa=\"profile-name\"]",
+        "email": "[data-qa=\"profile-email\"]",
+        "submit": "[data-qa=\"profile-submit\"]",
+        "status": "[data-qa=\"form-status\"]"
+      },
+      "fields": ["name", "email"],
+      "states": ["idle", "loading", "success", "validation_error"],
+      "initialState": "idle",
+      "codes": {
+        "nameRequired": "ERR_PROFILE_NAME_REQUIRED",
+        "emailInvalid": "ERR_PROFILE_EMAIL_INVALID",
+        "saved": "OK_PROFILE_SAVED"
+      },
+      "emailPattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$",
+      "loadingMs": 300,
+      "loadingTimingKey": "profileSubmitLoadingMs",
+      "statusRole": "status",
+      "statusAriaLive": "polite",
+      "network": false,
+      "persistence": false,
+      "resetOnRouteChange": true,
+      "validationDisplay": "inline"
+    },
+    "combobox": {
+      "trigger": "#custom-role-combobox",
+      "listbox": "#custom-role-listbox",
+      "option": "#custom-role-listbox [role=\"option\"]",
+      "valueInput": "#hidden-custom-role",
+      "role": "combobox",
+      "popupRole": "listbox",
+      "optionRole": "option",
+      "ariaAttributes": ["aria-expanded", "aria-controls", "aria-activedescendant", "aria-selected"],
+      "keys": ["ArrowUp", "ArrowDown", "Enter", "Escape", "Tab"],
+      "outsideClickCloses": true,
+      "options": [
+        { "id": "role-admin", "label": "Workspace admin", "value": "workspace_admin" },
+        { "id": "role-lead", "label": "Project lead", "value": "project_lead" },
+        { "id": "role-analyst", "label": "Analyst", "value": "analyst" },
+        { "id": "role-reviewer", "label": "Reviewer", "value": "reviewer" }
+      ]
+    },
+    "trustInput": {
+      "selector": "[data-qa=\"genuine-username-input\"]",
+      "requiresIsTrusted": true,
+      "cadenceThresholdMs": 50,
+      "codes": {
+        "syntheticSetter": "ERR_TRUST_SYNTHETIC_SETTER",
+        "untrustedEvent": "ERR_TRUST_UNTRUSTED_EVENT",
+        "cadenceViolation": "ERR_TRUST_CADENCE",
+        "accepted": "OK_TRUSTED_INPUT"
+      }
+    }
+  },
+  "eventLog": {
+    "container": {
+      "id": "event-log",
+      "selector": "#event-log",
+      "dataQa": "event-log",
+      "role": "log",
+      "ariaLive": "polite",
+      "ariaLabel": "Activity stream",
+      "hiddenByDefault": true,
+      "hiddenAttribute": "hidden"
+    },
+    "controls": {
+      "filterChannel": {
+        "id": "event-log-filter-channel",
+        "selector": "#event-log-filter-channel",
+        "dataQa": "event-log-filter-channel",
+        "accessibleName": "Filter by channel",
+        "values": ["all", "dom", "shadow", "iframe", "route", "chaos", "error"],
+        "defaultValue": "all"
+      },
+      "search": {
+        "id": "event-log-search",
+        "selector": "#event-log-search",
+        "dataQa": "event-log-search",
+        "accessibleName": "Search events",
+        "type": "search"
+      },
+      "copy": {
+        "id": "event-log-copy",
+        "selector": "#event-log-copy",
+        "dataQa": "event-log-copy",
+        "accessibleName": "Copy events",
+        "redacts": true
+      },
+      "sizeToggle": {
+        "id": "event-log-size-toggle",
+        "selector": "#event-log-size-toggle",
+        "dataQa": "event-log-size-toggle",
+        "accessibleName": "Resize activity stream",
+        "ariaPressed": true,
+        "states": ["compact", "expanded"]
+      },
+      "clear": {
+        "id": "event-log-clear",
+        "selector": "#event-log-clear",
+        "dataQa": "event-log-clear",
+        "resolvers": ["[data-qa=\"event-log-clear\"]", "#event-log-clear", "#btn-console-clear"],
+        "accessibleName": "Clear events",
+        "required": false
+      }
+    },
+    "row": {
+      "selector": "[data-qa=\"event-log-row\"]",
+      "dataQa": "event-log-row",
+      "element": "li",
+      "maxRendered": 250
+    },
+    "capacity": 250,
+    "eviction": "fifo",
+    "searchFields": ["type", "target", "channel"],
+    "attribution": "composedPath()[0]",
+    "redaction": "same-as-logRedactionPolicy"
+  },
+  "modal": {
+    "id": "demo-modal",
+    "selector": "#demo-modal",
+    "role": "dialog",
+    "ariaModal": "true",
+    "ariaLabelledby": "demo-modal-title",
+    "ariaLabel": null,
+    "titleId": "demo-modal-title",
+    "titleSelector": "#demo-modal-title",
+    "close": {
+      "id": "demo-modal-close",
+      "selector": "#demo-modal-close",
+      "resolvers": ["#demo-modal-close", "[data-qa=\"demo-modal-close\"]"],
+      "accessibleName": "Close dialog"
+    },
+    "dismiss": {
+      "id": "demo-modal-dismiss",
+      "selector": "#demo-modal-dismiss",
+      "resolvers": ["#demo-modal-dismiss", "[data-qa=\"demo-modal-dismiss\"]", "#chaos-modal-dismiss-btn"],
+      "accessibleName": "Dismiss"
+    },
+    "initialFocus": "close",
+    "focusTrap": true,
+    "escapeCloses": true,
+    "autoDismissMs": 8000,
+    "autoDismissTimingKey": "modalAutoDismissMs",
+    "focusRestore": "invoking-element",
+    "openState": "visible",
+    "closedState": "hidden"
+  },
+  "userMenu": {
+    "accessibleName": "Account settings",
+    "role": "link",
+    "element": "a",
+    "href": "#/settings",
+    "route": "settings",
+    "selector": "header a[href=\"#/settings\"]",
+    "recommendedDataQa": "account-settings-link",
+    "isMenu": false,
+    "ariaHaspopup": null,
+    "ariaExpanded": null
+  },
+  "forbiddenVisibleCopy": [
+    "sandbox",
+    "challenge",
+    "qa playground",
+    "punching bag",
+    "chaos panel",
+    "trap",
+    "debug console"
+  ],
+  "copyAudit": {
+    "method": "playwright-innerText",
+    "scope": "rendered-visible-text",
+    "defaultRoute": "dashboard",
+    "caseSensitive": false,
+    "failOnMatch": true,
+    "ignoreHiddenSubtrees": true,
+    "requiredVisibleCopyKeys": ["brand.name", "brand.tagline", "nav.items", "dashboard.heading"],
+    "requireNavVisible": true,
+    "requireBrandVisible": true
+  },
+  "embeddedRuntime": {
+    "scriptId": "product-content",
+    "scriptType": "application/json",
+    "fixturePath": "tests/fixtures/product_content.json",
+    "parityAssertion": "runtime JSON equals fixture JSON",
+    "keys": [
+      "brand.name",
+      "brand.tagline",
+      "nav.items[]",
+      "dashboard.kpis[]",
+      "dashboard.rows[]",
+      "analytics.series[]",
+      "activity.events[]",
+      "notifications[]",
+      "user.profile",
+      "empty_states{}",
+      "error_states{}",
+      "form_states{}",
+      "qa_surfaces{}",
+      "modal{}",
+      "event_log{}",
+      "route_titles{}"
+    ]
+  },
+  "recommended": {
+    "note": "Optional hooks for presentation. Tests must not fail when these are absent or renamed.",
+    "viewContainer": { "dataQa": "route-view", "attribute": "data-route" },
+    "navLinkPattern": "header nav a[href=\"#/<route>\"]",
+    "dynamicActionStatus": { "dataQa": "dynamic-action-status", "role": "status" },
+    "qaEntryButton": { "dataQa": "qa-entry", "accessibleName": "Diagnostics" },
+    "inspectorRegion": { "dataQa": "qa-inspector" },
+    "activityFeed": { "dataQa": "activity-feed" },
+    "notificationList": { "dataQa": "notification-list" }
+  }
+}

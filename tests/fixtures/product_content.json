@@ -1,0 +1,611 @@
+{
+  "brand": {
+    "name": "Northstar",
+    "shortName": "Northstar",
+    "workspace": "Northstar Workspace",
+    "tagline": "Operational clarity for teams that ship.",
+    "description": "Northstar brings projects, analytics, and account settings into one calm workspace.",
+    "promise": "One place to review delivery, read the numbers, and keep your account current."
+  },
+  "nav": {
+    "ariaLabel": "Primary",
+    "items": [
+      {
+        "id": "nav-dashboard",
+        "label": "Dashboard",
+        "route": "dashboard",
+        "hash": "#/dashboard",
+        "description": "Portfolio overview"
+      },
+      {
+        "id": "nav-analytics",
+        "label": "Analytics",
+        "route": "analytics",
+        "hash": "#/analytics",
+        "description": "Delivery trends"
+      },
+      {
+        "id": "nav-settings",
+        "label": "Settings",
+        "route": "settings",
+        "hash": "#/settings",
+        "description": "Profile and access"
+      }
+    ]
+  },
+  "dashboard": {
+    "heading": "Overview",
+    "subheading": "Twelve active projects across four portfolios.",
+    "rangeLabel": "Last 7 days",
+    "kpis": [
+      {
+        "id": "kpi-active-projects",
+        "label": "Active projects",
+        "value": "12",
+        "rawValue": 12,
+        "unit": "projects",
+        "delta": "+2",
+        "deltaLabel": "2 added this week",
+        "trend": "up",
+        "intent": "positive",
+        "detail": "Four portfolios in flight"
+      },
+      {
+        "id": "kpi-on-track",
+        "label": "On-track delivery",
+        "value": "86%",
+        "rawValue": 86,
+        "unit": "percent",
+        "delta": "+4.2 pts",
+        "deltaLabel": "versus last week",
+        "trend": "up",
+        "intent": "positive",
+        "detail": "Ten of twelve projects on plan"
+      },
+      {
+        "id": "kpi-cycle-time",
+        "label": "Median cycle time",
+        "value": "3.4 days",
+        "rawValue": 3.4,
+        "unit": "days",
+        "delta": "-0.6 days",
+        "deltaLabel": "versus last week",
+        "trend": "down",
+        "intent": "positive",
+        "detail": "Measured from start to review"
+      },
+      {
+        "id": "kpi-review-queue",
+        "label": "Review queue",
+        "value": "18",
+        "rawValue": 18,
+        "unit": "items",
+        "delta": "+5",
+        "deltaLabel": "since Monday",
+        "trend": "up",
+        "intent": "warning",
+        "detail": "Average wait is 6 hours"
+      }
+    ],
+    "rows": [
+      {
+        "id": "prj-atlas",
+        "name": "Atlas onboarding revamp",
+        "owner": "Rina Patel",
+        "initials": "RP",
+        "team": "Growth",
+        "status": "On track",
+        "health": 92,
+        "progress": 74,
+        "updated": "Today, 09:40",
+        "dueDate": "2025-06-14"
+      },
+      {
+        "id": "prj-beacon",
+        "name": "Beacon billing migration",
+        "owner": "Daniel Osei",
+        "initials": "DO",
+        "team": "Platform",
+        "status": "At risk",
+        "health": 61,
+        "progress": 48,
+        "updated": "Today, 08:15",
+        "dueDate": "2025-06-21"
+      },
+      {
+        "id": "prj-cinder",
+        "name": "Cinder design tokens",
+        "owner": "Maya Lindqvist",
+        "initials": "ML",
+        "team": "Design systems",
+        "status": "On track",
+        "health": 88,
+        "progress": 66,
+        "updated": "Yesterday, 17:05",
+        "dueDate": "2025-06-30"
+      },
+      {
+        "id": "prj-drift",
+        "name": "Drift mobile beta",
+        "owner": "Tom Alvarez",
+        "initials": "TA",
+        "team": "Mobile",
+        "status": "On track",
+        "health": 84,
+        "progress": 52,
+        "updated": "Yesterday, 15:22",
+        "dueDate": "2025-07-11"
+      },
+      {
+        "id": "prj-ember",
+        "name": "Ember support console",
+        "owner": "Priya Nair",
+        "initials": "PN",
+        "team": "Support tools",
+        "status": "Blocked",
+        "health": 38,
+        "progress": 21,
+        "updated": "Mon, 11:08",
+        "dueDate": "2025-07-25"
+      }
+    ],
+    "table": {
+      "caption": "Active projects",
+      "columns": [
+        { "key": "name", "label": "Project" },
+        { "key": "owner", "label": "Owner" },
+        { "key": "status", "label": "Status" },
+        { "key": "progress", "label": "Progress" },
+        { "key": "updated", "label": "Updated" }
+      ]
+    },
+    "dynamic_action": {
+      "title": "Workspace snapshot",
+      "description": "Pull the latest project summary into a local JSON preview.",
+      "buttonLabel": "Refresh snapshot",
+      "inputLabel": "Filter by project",
+      "inputPlaceholder": "For example Atlas",
+      "previewLabel": "Snapshot preview",
+      "statusIdle": "Snapshot ready. Refresh to generate a new preview.",
+      "statusWorking": "Building snapshot.",
+      "statusUpdated": "Snapshot refreshed for {count} projects.",
+      "statusEmpty": "No projects match that filter.",
+      "statusError": "Snapshot could not be built. Please retry.",
+      "maxFilterLength": 64
+    },
+    "activityTitle": "Recent activity",
+    "notificationsTitle": "Notifications"
+  },
+  "analytics": {
+    "heading": "Analytics",
+    "subheading": "Delivery health across the last two weeks.",
+    "rangeLabel": "Last 14 days",
+    "chartTitle": "Completion volume",
+    "chartDescription": "Completed tasks per weekday, sampled locally from the current workspace.",
+    "note": "Values are sampled in this session. No data leaves the browser.",
+    "series": [
+      {
+        "id": "series-throughput",
+        "label": "Completed tasks",
+        "unit": "tasks",
+        "intent": "positive",
+        "points": [
+          { "label": "Mon", "value": 42 },
+          { "label": "Tue", "value": 48 },
+          { "label": "Wed", "value": 51 },
+          { "label": "Thu", "value": 46 },
+          { "label": "Fri", "value": 58 },
+          { "label": "Sat", "value": 21 },
+          { "label": "Sun", "value": 17 }
+        ]
+      },
+      {
+        "id": "series-cycle",
+        "label": "Median cycle time",
+        "unit": "hours",
+        "intent": "positive",
+        "points": [
+          { "label": "Mon", "value": 31 },
+          { "label": "Tue", "value": 29 },
+          { "label": "Wed", "value": 28 },
+          { "label": "Thu", "value": 30 },
+          { "label": "Fri", "value": 26 },
+          { "label": "Sat", "value": 25 },
+          { "label": "Sun", "value": 24 }
+        ]
+      },
+      {
+        "id": "series-escaping",
+        "label": "Escaped defects",
+        "unit": "defects",
+        "intent": "warning",
+        "points": [
+          { "label": "Mon", "value": 3 },
+          { "label": "Tue", "value": 2 },
+          { "label": "Wed", "value": 4 },
+          { "label": "Thu", "value": 2 },
+          { "label": "Fri", "value": 1 },
+          { "label": "Sat", "value": 1 },
+          { "label": "Sun", "value": 0 }
+        ]
+      }
+    ],
+    "chartEmpty": "No analytics for the selected range.",
+    "exportLabel": "Export summary"
+  },
+  "activity": {
+    "heading": "Recent activity",
+    "events": [
+      {
+        "id": "evt-1041",
+        "actor": "Rina Patel",
+        "initials": "RP",
+        "action": "moved",
+        "target": "Atlas onboarding revamp to In review",
+        "area": "Projects",
+        "timestamp": "09:41",
+        "relative": "4 minutes ago"
+      },
+      {
+        "id": "evt-1040",
+        "actor": "Daniel Osei",
+        "initials": "DO",
+        "action": "flagged",
+        "target": "Beacon billing migration as At risk",
+        "area": "Projects",
+        "timestamp": "08:15",
+        "relative": "1 hour ago"
+      },
+      {
+        "id": "evt-1039",
+        "actor": "Maya Lindqvist",
+        "initials": "ML",
+        "action": "published",
+        "target": "Cinder design tokens v2.4",
+        "area": "Design systems",
+        "timestamp": "Yesterday",
+        "relative": "Yesterday"
+      },
+      {
+        "id": "evt-1038",
+        "actor": "Priya Nair",
+        "initials": "PN",
+        "action": "requested access to",
+        "target": "Support tools staging",
+        "area": "Access",
+        "timestamp": "Yesterday",
+        "relative": "Yesterday"
+      },
+      {
+        "id": "evt-1037",
+        "actor": "Tom Alvarez",
+        "initials": "TA",
+        "action": "closed",
+        "target": "Drift mobile beta milestone 3",
+        "area": "Reviews",
+        "timestamp": "Mon",
+        "relative": "Monday"
+      },
+      {
+        "id": "evt-1036",
+        "actor": "Alex Morgan",
+        "initials": "AM",
+        "action": "scheduled",
+        "target": "Quarterly planning review",
+        "area": "Workspace",
+        "timestamp": "Mon",
+        "relative": "Monday"
+      }
+    ]
+  },
+  "notifications": [
+    {
+      "id": "ntf-1001",
+      "level": "info",
+      "title": "Quarterly planning opens Monday",
+      "body": "Draft objectives are due by Friday at 17:00 UTC.",
+      "timestamp": "08:00",
+      "actionLabel": "Open dashboard",
+      "actionHash": "#/dashboard"
+    },
+    {
+      "id": "ntf-1002",
+      "level": "success",
+      "title": "Atlas onboarding revamp reached 74 percent",
+      "body": "Delivery is ahead of the planned checkpoint.",
+      "timestamp": "07:45",
+      "actionLabel": "Open analytics",
+      "actionHash": "#/analytics"
+    },
+    {
+      "id": "ntf-1003",
+      "level": "warning",
+      "title": "Ember support console is blocked",
+      "body": "Waiting on an access review before the next milestone.",
+      "timestamp": "Yesterday",
+      "actionLabel": "Open settings",
+      "actionHash": "#/settings"
+    }
+  ],
+  "user": {
+    "profile": {
+      "displayName": "Alex Morgan",
+      "initials": "AM",
+      "role": "Workspace admin",
+      "email": "alex.morgan@northstar.example",
+      "timezone": "UTC+00:00",
+      "plan": "Enterprise trial",
+      "workspace": "Northstar Workspace",
+      "memberSince": "March 2023",
+      "sessionLabel": "Local session"
+    }
+  },
+  "settings": {
+    "heading": "Settings",
+    "subheading": "Manage your profile, access role, and session preferences.",
+    "profile": {
+      "title": "Profile",
+      "description": "These details appear on activity entries in this workspace.",
+      "nameLabel": "Full name",
+      "emailLabel": "Email address",
+      "namePlaceholder": "Alex Morgan",
+      "emailPlaceholder": "alex.morgan@northstar.example",
+      "submitLabel": "Save changes"
+    },
+    "role": {
+      "title": "Access role",
+      "description": "Choose the role used for this local session.",
+      "label": "Access role",
+      "placeholder": "Select an access role",
+      "options": [
+        {
+          "id": "role-admin",
+          "label": "Workspace admin",
+          "value": "workspace_admin",
+          "description": "Full access to projects and settings"
+        },
+        {
+          "id": "role-lead",
+          "label": "Project lead",
+          "value": "project_lead",
+          "description": "Manages project plans and reviews"
+        },
+        {
+          "id": "role-analyst",
+          "label": "Analyst",
+          "value": "analyst",
+          "description": "Reads dashboards and exports reports"
+        },
+        {
+          "id": "role-reviewer",
+          "label": "Reviewer",
+          "value": "reviewer",
+          "description": "Reviews work and leaves feedback"
+        }
+      ]
+    },
+    "trust": {
+      "title": "Input verification",
+      "label": "Verification note",
+      "placeholder": "Type a short note",
+      "hint": "Notes are accepted only from verified keyboard input.",
+      "accepted": "Input verified.",
+      "rejected": "Input could not be verified.",
+      "slowDown": "Typing pace looks automated. Please type again."
+    },
+    "actions": {
+      "title": "Account actions",
+      "signOutLabel": "Sign out",
+      "resetLabel": "Restore defaults",
+      "resetConfirm": "Workspace restored to its starting state."
+    }
+  },
+  "empty_states": {
+    "dashboard": {
+      "title": "No projects yet",
+      "description": "Create a project to see delivery metrics here.",
+      "actionLabel": "Create project"
+    },
+    "analytics": {
+      "title": "No analytics for this range",
+      "description": "Pick a wider range to see completed work and cycle time.",
+      "actionLabel": "Reset range"
+    },
+    "activity": {
+      "title": "No recent activity",
+      "description": "Actions across the workspace will appear here."
+    },
+    "notifications": {
+      "title": "You are all caught up",
+      "description": "New mentions and approvals will land here."
+    },
+    "search": {
+      "title": "No matching events",
+      "description": "Try a different channel or a shorter search term."
+    },
+    "event_log": {
+      "title": "No events yet",
+      "description": "Interactions with the workspace appear here as they happen."
+    }
+  },
+  "error_states": {
+    "route_not_found": {
+      "code": "ERR_ROUTE_NOT_FOUND",
+      "title": "We could not find that page",
+      "description": "The address does not match a workspace view. Choose a destination from the navigation.",
+      "actionLabel": "Return to dashboard",
+      "actionHash": "#/dashboard"
+    },
+    "profile_name_required": {
+      "code": "ERR_PROFILE_NAME_REQUIRED",
+      "title": "Name is required",
+      "description": "Enter a name before saving your profile."
+    },
+    "profile_email_invalid": {
+      "code": "ERR_PROFILE_EMAIL_INVALID",
+      "title": "Email address is not valid",
+      "description": "Use an address in the format name@example.com."
+    },
+    "unexpected_error": {
+      "code": "ERR_UNEXPECTED",
+      "title": "Something went wrong",
+      "description": "Please retry. Your changes stay in this browser."
+    }
+  },
+  "form_states": {
+    "idle": {
+      "code": null,
+      "label": "Ready to save",
+      "message": "Changes are applied locally.",
+      "tone": "neutral",
+      "ariaLive": "polite"
+    },
+    "loading": {
+      "code": null,
+      "label": "Saving changes",
+      "message": "Applying changes.",
+      "tone": "pending",
+      "ariaLive": "polite"
+    },
+    "success": {
+      "code": "OK_PROFILE_SAVED",
+      "label": "Profile saved",
+      "message": "Your profile details are up to date.",
+      "tone": "positive",
+      "ariaLive": "polite"
+    },
+    "validation_error": {
+      "code": null,
+      "label": "Check your details",
+      "message": "Fix the highlighted fields and save again.",
+      "tone": "critical",
+      "ariaLive": "assertive"
+    }
+  },
+  "qa_surfaces": {
+    "entry": {
+      "label": "Diagnostics",
+      "shortcutLabel": "Alt+Shift+Q",
+      "description": "Open the diagnostics drawer for this workspace."
+    },
+    "drawer": {
+      "title": "Workspace diagnostics",
+      "description": "Inspect surface events, run scenario checks, and review input handling.",
+      "closeLabel": "Close diagnostics"
+    },
+    "sections": [
+      {
+        "id": "scenarios",
+        "title": "Scenario checks",
+        "description": "Run a scripted check against the current view."
+      },
+      {
+        "id": "inspector",
+        "title": "Live inspector",
+        "description": "Review the current route and selector state."
+      },
+      {
+        "id": "events",
+        "title": "Event stream",
+        "description": "Filter and copy captured workspace events."
+      }
+    ],
+    "actions": {
+      "popup": {
+        "label": "Show announcement",
+        "description": "Open a dismissible announcement dialog."
+      },
+      "mutate": {
+        "label": "Reorder cards",
+        "description": "Shuffle dashboard cards to test layout resilience."
+      },
+      "shield": {
+        "label": "Arm pointer guard",
+        "description": "Place a pointer guard over the primary action."
+      }
+    },
+    "trust": {
+      "title": "Input verification",
+      "accepted": "Verified input",
+      "rejected": "Unverified input",
+      "cadence": "Pace rejected"
+    },
+    "inspector": {
+      "routeLabel": "Current route",
+      "selectorLabel": "Dynamic selectors",
+      "regenerateLabel": "Regenerate selectors"
+    },
+    "note": "Diagnostics stay in this browser and never call the network."
+  },
+  "modal": {
+    "id": "demo-modal",
+    "title": "Scheduled maintenance",
+    "body": "We are applying a routine platform update between 22:00 and 22:30 UTC.",
+    "detail": "Drafts autosave as you type, and work in progress stays available.",
+    "closeLabel": "Close dialog",
+    "dismissLabel": "Dismiss",
+    "autoDismissLabel": "Closing automatically in {seconds} seconds",
+    "autoDismissMs": 8000,
+    "role": "dialog",
+    "ariaModal": "true",
+    "labelledBy": "demo-modal-title"
+  },
+  "event_log": {
+    "title": "Activity stream",
+    "description": "Live events captured across the workspace surface.",
+    "emptyText": "No events match the current filters.",
+    "filterLabel": "Filter by channel",
+    "filterAllLabel": "All channels",
+    "searchLabel": "Search events",
+    "searchPlaceholder": "Search by type, target, or channel",
+    "copyLabel": "Copy events",
+    "copySuccess": "Event log copied to clipboard.",
+    "copyEmpty": "Nothing to copy yet.",
+    "sizeToggleLabel": "Resize activity stream",
+    "sizeExpandedLabel": "Collapse",
+    "sizeCompactLabel": "Expand",
+    "clearLabel": "Clear events",
+    "channels": {
+      "dom": "Interface",
+      "shadow": "Widget",
+      "iframe": "Embedded report",
+      "route": "Navigation",
+      "chaos": "Session",
+      "error": "System"
+    },
+    "redactionNotice": "Input values are masked before events are displayed or copied.",
+    "countLabel": "{count} events"
+  },
+  "iframe": {
+    "title": "Embedded report",
+    "description": "Share a report summary with the workspace from this embedded view.",
+    "fieldLabel": "Report name",
+    "placeholder": "Q2 delivery summary",
+    "submitLabel": "Send summary",
+    "statusIdle": "Waiting for a report name.",
+    "statusSent": "Summary received by the workspace.",
+    "statusRejected": "Enter a report name before sending.",
+    "validationNote": "Messages are validated before they are accepted."
+  },
+  "shadow_widget": {
+    "title": "Partner health",
+    "description": "Isolated widget surface for partner delivery signals.",
+    "buttonLabel": "Acknowledge",
+    "inputLabel": "Note",
+    "placeholder": "Add a short note",
+    "ackLabel": "Acknowledged {count} times",
+    "noteLabel": "Note length: {length}"
+  },
+  "footer": {
+    "status": "All systems operational",
+    "note": "Local session. No data leaves this browser.",
+    "versionLabel": "Workspace build",
+    "version": "2025.05"
+  },
+  "route_titles": {
+    "dashboard": "Dashboard - Northstar Workspace",
+    "analytics": "Analytics - Northstar Workspace",
+    "settings": "Settings - Northstar Workspace",
+    "unknown": "Page not found - Northstar Workspace"
+  }
+}
