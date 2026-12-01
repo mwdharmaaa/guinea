@@ -1,0 +1,1749 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://northstar.example/contract_schema.json",
+  "title": "Northstar Workspace frozen contract fixtures",
+  "description": "Draft 2020-12 schema covering product_content.json and selector_contract.json. Both fixtures describe the same frozen automation target.",
+  "oneOf": [
+    { "$ref": "#/$defs/productContent" },
+    { "$ref": "#/$defs/selectorContract" }
+  ],
+  "$defs": {
+    "copy": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "[—–]" }
+    },
+    "hashUrl": {
+      "type": "string",
+      "pattern": "^#/"
+    },
+    "cssSelector": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(#|\\[|\\.|[a-z])"
+    },
+    "countSpec": {
+      "oneOf": [
+        { "type": "integer", "minimum": 0 },
+        {
+          "type": "object",
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "type": "integer", "minimum": 0 },
+            "max": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "routePair": {
+      "type": "object",
+      "required": ["route", "hash"],
+      "properties": {
+        "route": { "enum": ["dashboard", "analytics", "settings", "unknown"] },
+        "hash": { "$ref": "#/$defs/hashUrl" }
+      }
+    },
+    "productContent": {
+      "type": "object",
+      "required": [
+        "brand",
+        "nav",
+        "dashboard",
+        "analytics",
+        "activity",
+        "notifications",
+        "user",
+        "settings",
+        "empty_states",
+        "error_states",
+        "form_states",
+        "qa_surfaces",
+        "modal",
+        "event_log",
+        "iframe",
+        "shadow_widget",
+        "footer",
+        "route_titles"
+      ],
+      "properties": {
+        "brand": {
+          "type": "object",
+          "required": ["name", "shortName", "workspace", "tagline", "description", "promise"],
+          "properties": {
+            "name": { "$ref": "#/$defs/copy", "const": "Northstar" },
+            "shortName": { "$ref": "#/$defs/copy" },
+            "workspace": { "$ref": "#/$defs/copy", "const": "Northstar Workspace" },
+            "tagline": { "$ref": "#/$defs/copy" },
+            "description": { "$ref": "#/$defs/copy" },
+            "promise": { "$ref": "#/$defs/copy" }
+          },
+          "additionalProperties": false
+        },
+        "nav": {
+          "type": "object",
+          "required": ["ariaLabel", "items"],
+          "properties": {
+            "ariaLabel": { "$ref": "#/$defs/copy", "const": "Primary" },
+            "items": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["id", "label", "route", "hash", "description"],
+                "properties": {
+                  "id": { "type": "string", "pattern": "^nav-(dashboard|analytics|settings)$" },
+                  "label": { "$ref": "#/$defs/copy" },
+                  "route": { "enum": ["dashboard", "analytics", "settings"] },
+                  "hash": { "$ref": "#/$defs/hashUrl" },
+                  "description": { "$ref": "#/$defs/copy" }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "dashboard": {
+          "type": "object",
+          "required": [
+            "heading",
+            "subheading",
+            "rangeLabel",
+            "kpis",
+            "rows",
+            "table",
+            "dynamic_action",
+            "activityTitle",
+            "notificationsTitle"
+          ],
+          "properties": {
+            "heading": { "$ref": "#/$defs/copy" },
+            "subheading": { "$ref": "#/$defs/copy" },
+            "rangeLabel": { "$ref": "#/$defs/copy" },
+            "kpis": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["id", "label", "value", "rawValue", "unit", "delta", "deltaLabel", "trend", "intent", "detail"],
+                "properties": {
+                  "id": { "type": "string", "pattern": "^kpi-[a-z0-9-]+$" },
+                  "label": { "$ref": "#/$defs/copy" },
+                  "value": { "$ref": "#/$defs/copy" },
+                  "rawValue": { "type": "number" },
+                  "unit": { "type": "string", "minLength": 1 },
+                  "delta": { "$ref": "#/$defs/copy" },
+                  "deltaLabel": { "$ref": "#/$defs/copy" },
+                  "trend": { "enum": ["up", "down", "flat"] },
+                  "intent": { "enum": ["positive", "warning", "neutral"] },
+                  "detail": { "$ref": "#/$defs/copy" }
+                },
+                "additionalProperties": false
+              }
+            },
+            "rows": {
+              "type": "array",
+              "minItems": 3,
+              "items": { "$ref": "#/$defs/dashboardRow" }
+            },
+            "table": {
+              "type": "object",
+              "required": ["caption", "columns"],
+              "properties": {
+                "caption": { "$ref": "#/$defs/copy" },
+                "columns": {
+                  "type": "array",
+                  "minItems": 3,
+                  "items": {
+                    "type": "object",
+                    "required": ["key", "label"],
+                    "properties": {
+                      "key": { "type": "string", "minLength": 1 },
+                      "label": { "$ref": "#/$defs/copy" }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "dynamic_action": { "$ref": "#/$defs/dynamicAction" },
+            "activityTitle": { "$ref": "#/$defs/copy" },
+            "notificationsTitle": { "$ref": "#/$defs/copy" }
+          },
+          "additionalProperties": false
+        },
+        "analytics": {
+          "type": "object",
+          "required": [
+            "heading",
+            "subheading",
+            "rangeLabel",
+            "chartTitle",
+            "chartDescription",
+            "note",
+            "series",
+            "chartEmpty",
+            "exportLabel"
+          ],
+          "properties": {
+            "heading": { "$ref": "#/$defs/copy" },
+            "subheading": { "$ref": "#/$defs/copy" },
+            "rangeLabel": { "$ref": "#/$defs/copy" },
+            "chartTitle": { "$ref": "#/$defs/copy" },
+            "chartDescription": { "$ref": "#/$defs/copy" },
+            "note": { "$ref": "#/$defs/copy" },
+            "series": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/analyticsSeries" }
+            },
+            "chartEmpty": { "$ref": "#/$defs/copy" },
+            "exportLabel": { "$ref": "#/$defs/copy" }
+          },
+          "additionalProperties": false
+        },
+        "activity": {
+          "type": "object",
+          "required": ["heading", "events"],
+          "properties": {
+            "heading": { "$ref": "#/$defs/copy" },
+            "events": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "actor", "initials", "action", "target", "area", "timestamp", "relative"],
+                "properties": {
+                  "id": { "type": "string", "pattern": "^evt-[0-9]+$" },
+                  "actor": { "$ref": "#/$defs/copy" },
+                  "initials": { "type": "string", "minLength": 2, "maxLength": 2 },
+                  "action": { "$ref": "#/$defs/copy" },
+                  "target": { "$ref": "#/$defs/copy" },
+                  "area": { "$ref": "#/$defs/copy" },
+                  "timestamp": { "$ref": "#/$defs/copy" },
+                  "relative": { "$ref": "#/$defs/copy" }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "notifications": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "level", "title", "body", "timestamp", "actionLabel", "actionHash"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^ntf-[0-9]+$" },
+              "level": { "enum": ["info", "success", "warning"] },
+              "title": { "$ref": "#/$defs/copy" },
+              "body": { "$ref": "#/$defs/copy" },
+              "timestamp": { "$ref": "#/$defs/copy" },
+              "actionLabel": { "$ref": "#/$defs/copy" },
+              "actionHash": { "$ref": "#/$defs/hashUrl" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "user": {
+          "type": "object",
+          "required": ["profile"],
+          "properties": {
+            "profile": {
+              "type": "object",
+              "required": [
+                "displayName",
+                "initials",
+                "role",
+                "email",
+                "timezone",
+                "plan",
+                "workspace",
+                "memberSince",
+                "sessionLabel"
+              ],
+              "properties": {
+                "displayName": { "$ref": "#/$defs/copy" },
+                "initials": { "type": "string", "minLength": 2, "maxLength": 2 },
+                "role": { "$ref": "#/$defs/copy" },
+                "email": {
+                  "$ref": "#/$defs/copy",
+                  "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$",
+                  "format": "email"
+                },
+                "timezone": { "$ref": "#/$defs/copy" },
+                "plan": { "$ref": "#/$defs/copy" },
+                "workspace": { "$ref": "#/$defs/copy" },
+                "memberSince": { "$ref": "#/$defs/copy" },
+                "sessionLabel": { "$ref": "#/$defs/copy" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "settings": {
+          "type": "object",
+          "required": ["heading", "subheading", "profile", "role", "trust", "actions"],
+          "properties": {
+            "heading": { "$ref": "#/$defs/copy" },
+            "subheading": { "$ref": "#/$defs/copy" },
+            "profile": {
+              "type": "object",
+              "required": ["title", "description", "nameLabel", "emailLabel", "namePlaceholder", "emailPlaceholder", "submitLabel"],
+              "properties": {
+                "title": { "$ref": "#/$defs/copy" },
+                "description": { "$ref": "#/$defs/copy" },
+                "nameLabel": { "$ref": "#/$defs/copy" },
+                "emailLabel": { "$ref": "#/$defs/copy" },
+                "namePlaceholder": { "$ref": "#/$defs/copy" },
+                "emailPlaceholder": { "$ref": "#/$defs/copy" },
+                "submitLabel": { "$ref": "#/$defs/copy" }
+              },
+              "additionalProperties": false
+            },
+            "role": {
+              "type": "object",
+              "required": ["title", "description", "label", "placeholder", "options"],
+              "properties": {
+                "title": { "$ref": "#/$defs/copy" },
+                "description": { "$ref": "#/$defs/copy" },
+                "label": { "$ref": "#/$defs/copy" },
+                "placeholder": { "$ref": "#/$defs/copy" },
+                "options": {
+                  "type": "array",
+                  "minItems": 4,
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "label", "value", "description"],
+                    "properties": {
+                      "id": { "type": "string", "pattern": "^role-[a-z]+$" },
+                      "label": { "$ref": "#/$defs/copy" },
+                      "value": { "type": "string", "pattern": "^[a-z_]+$" },
+                      "description": { "$ref": "#/$defs/copy" }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "trust": {
+              "type": "object",
+              "required": ["title", "label", "placeholder", "hint", "accepted", "rejected", "slowDown"],
+              "properties": {
+                "title": { "$ref": "#/$defs/copy" },
+                "label": { "$ref": "#/$defs/copy" },
+                "placeholder": { "$ref": "#/$defs/copy" },
+                "hint": { "$ref": "#/$defs/copy" },
+                "accepted": { "$ref": "#/$defs/copy" },
+                "rejected": { "$ref": "#/$defs/copy" },
+                "slowDown": { "$ref": "#/$defs/copy" }
+              },
+              "additionalProperties": false
+            },
+            "actions": {
+              "type": "object",
+              "required": ["title", "signOutLabel", "resetLabel", "resetConfirm"],
+              "properties": {
+                "title": { "$ref": "#/$defs/copy" },
+                "signOutLabel": { "$ref": "#/$defs/copy" },
+                "resetLabel": { "$ref": "#/$defs/copy" },
+                "resetConfirm": { "$ref": "#/$defs/copy" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "empty_states": {
+          "type": "object",
+          "required": ["dashboard", "analytics", "activity", "notifications", "search", "event_log"],
+          "additionalProperties": { "$ref": "#/$defs/emptyState" }
+        },
+        "error_states": {
+          "type": "object",
+          "required": ["route_not_found", "profile_name_required", "profile_email_invalid", "unexpected_error"],
+          "properties": {
+            "route_not_found": { "$ref": "#/$defs/routeNotFoundState" },
+            "profile_name_required": { "$ref": "#/$defs/errorState" },
+            "profile_email_invalid": { "$ref": "#/$defs/errorState" },
+            "unexpected_error": { "$ref": "#/$defs/errorState" }
+          },
+          "additionalProperties": { "$ref": "#/$defs/errorState" }
+        },
+        "form_states": {
+          "type": "object",
+          "required": ["idle", "loading", "success", "validation_error"],
+          "properties": {
+            "idle": { "$ref": "#/$defs/formState", "properties": { "code": { "type": "null" }, "tone": { "const": "neutral" } } },
+            "loading": { "$ref": "#/$defs/formState", "properties": { "code": { "type": "null" }, "tone": { "const": "pending" } } },
+            "success": {
+              "$ref": "#/$defs/formState",
+              "properties": {
+                "code": { "const": "OK_PROFILE_SAVED" },
+                "tone": { "const": "positive" }
+              }
+            },
+            "validation_error": {
+              "$ref": "#/$defs/formState",
+              "properties": {
+                "code": { "type": "null" },
+                "tone": { "const": "critical" },
+                "ariaLive": { "const": "assertive" }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "qa_surfaces": {
+          "type": "object",
+          "required": ["entry", "drawer", "sections", "actions", "trust", "inspector", "note"],
+          "properties": {
+            "entry": {
+              "type": "object",
+              "required": ["label", "shortcutLabel", "description"],
+              "properties": {
+                "label": { "$ref": "#/$defs/copy" },
+                "shortcutLabel": { "$ref": "#/$defs/copy", "const": "Alt+Shift+Q" },
+                "description": { "$ref": "#/$defs/copy" }
+              },
+              "additionalProperties": false
+            },
+            "drawer": {
+              "type": "object",
+              "required": ["title", "description", "closeLabel"],
+              "properties": {
+                "title": { "$ref": "#/$defs/copy", "const": "Workspace diagnostics" },
+                "description": { "$ref": "#/$defs/copy" },
+                "closeLabel": { "$ref": "#/$defs/copy" }
+              },
+              "additionalProperties": false
+            },
+            "sections": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["id", "title", "description"],
+                "properties": {
+                  "id": { "type": "string", "minLength": 1 },
+                  "title": { "$ref": "#/$defs/copy" },
+                  "description": { "$ref": "#/$defs/copy" }
+                },
+                "additionalProperties": false
+              }
+            },
+            "actions": {
+              "type": "object",
+              "required": ["popup", "mutate", "shield"],
+              "properties": {
+                "popup": { "$ref": "#/$defs/qaActionCopy" },
+                "mutate": { "$ref": "#/$defs/qaActionCopy" },
+                "shield": { "$ref": "#/$defs/qaActionCopy" }
+              },
+              "additionalProperties": false
+            },
+            "trust": {
+              "type": "object",
+              "required": ["title", "accepted", "rejected", "cadence"],
+              "properties": {
+                "title": { "$ref": "#/$defs/copy" },
+                "accepted": { "$ref": "#/$defs/copy" },
+                "rejected": { "$ref": "#/$defs/copy" },
+                "cadence": { "$ref": "#/$defs/copy" }
+              },
+              "additionalProperties": false
+            },
+            "inspector": {
+              "type": "object",
+              "required": ["routeLabel", "selectorLabel", "regenerateLabel"],
+              "properties": {
+                "routeLabel": { "$ref": "#/$defs/copy" },
+                "selectorLabel": { "$ref": "#/$defs/copy" },
+                "regenerateLabel": { "$ref": "#/$defs/copy" }
+              },
+              "additionalProperties": false
+            },
+            "note": { "$ref": "#/$defs/copy" }
+          },
+          "additionalProperties": false
+        },
+        "modal": {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "body",
+            "detail",
+            "closeLabel",
+            "dismissLabel",
+            "autoDismissLabel",
+            "autoDismissMs",
+            "role",
+            "ariaModal",
+            "labelledBy"
+          ],
+          "properties": {
+            "id": { "const": "demo-modal" },
+            "title": { "$ref": "#/$defs/copy" },
+            "body": { "$ref": "#/$defs/copy" },
+            "detail": { "$ref": "#/$defs/copy" },
+            "closeLabel": { "$ref": "#/$defs/copy" },
+            "dismissLabel": { "$ref": "#/$defs/copy" },
+            "autoDismissLabel": { "$ref": "#/$defs/copy" },
+            "autoDismissMs": { "const": 8000 },
+            "role": { "const": "dialog" },
+            "ariaModal": { "const": "true" },
+            "labelledBy": { "const": "demo-modal-title" }
+          },
+          "additionalProperties": false
+        },
+        "event_log": {
+          "type": "object",
+          "required": [
+            "title",
+            "description",
+            "emptyText",
+            "filterLabel",
+            "filterAllLabel",
+            "searchLabel",
+            "searchPlaceholder",
+            "copyLabel",
+            "copySuccess",
+            "copyEmpty",
+            "sizeToggleLabel",
+            "sizeExpandedLabel",
+            "sizeCompactLabel",
+            "clearLabel",
+            "channels",
+            "redactionNotice",
+            "countLabel"
+          ],
+          "properties": {
+            "title": { "$ref": "#/$defs/copy" },
+            "description": { "$ref": "#/$defs/copy" },
+            "emptyText": { "$ref": "#/$defs/copy" },
+            "filterLabel": { "$ref": "#/$defs/copy" },
+            "filterAllLabel": { "$ref": "#/$defs/copy" },
+            "searchLabel": { "$ref": "#/$defs/copy" },
+            "searchPlaceholder": { "$ref": "#/$defs/copy" },
+            "copyLabel": { "$ref": "#/$defs/copy" },
+            "copySuccess": { "$ref": "#/$defs/copy" },
+            "copyEmpty": { "$ref": "#/$defs/copy" },
+            "sizeToggleLabel": { "$ref": "#/$defs/copy" },
+            "sizeExpandedLabel": { "$ref": "#/$defs/copy" },
+            "sizeCompactLabel": { "$ref": "#/$defs/copy" },
+            "clearLabel": { "$ref": "#/$defs/copy" },
+            "channels": {
+              "type": "object",
+              "required": ["dom", "shadow", "iframe", "route", "chaos", "error"],
+              "additionalProperties": false,
+              "properties": {
+                "dom": { "$ref": "#/$defs/copy" },
+                "shadow": { "$ref": "#/$defs/copy" },
+                "iframe": { "$ref": "#/$defs/copy" },
+                "route": { "$ref": "#/$defs/copy" },
+                "chaos": { "$ref": "#/$defs/copy" },
+                "error": { "$ref": "#/$defs/copy" }
+              }
+            },
+            "redactionNotice": { "$ref": "#/$defs/copy" },
+            "countLabel": { "$ref": "#/$defs/copy" }
+          },
+          "additionalProperties": false
+        },
+        "iframe": {
+          "type": "object",
+          "required": [
+            "title",
+            "description",
+            "fieldLabel",
+            "placeholder",
+            "submitLabel",
+            "statusIdle",
+            "statusSent",
+            "statusRejected",
+            "validationNote"
+          ],
+          "properties": {
+            "title": { "$ref": "#/$defs/copy" },
+            "description": { "$ref": "#/$defs/copy" },
+            "fieldLabel": { "$ref": "#/$defs/copy" },
+            "placeholder": { "$ref": "#/$defs/copy" },
+            "submitLabel": { "$ref": "#/$defs/copy" },
+            "statusIdle": { "$ref": "#/$defs/copy" },
+            "statusSent": { "$ref": "#/$defs/copy" },
+            "statusRejected": { "$ref": "#/$defs/copy" },
+            "validationNote": { "$ref": "#/$defs/copy" }
+          },
+          "additionalProperties": false
+        },
+        "shadow_widget": {
+          "type": "object",
+          "required": ["title", "description", "buttonLabel", "inputLabel", "placeholder", "ackLabel", "noteLabel"],
+          "properties": {
+            "title": { "$ref": "#/$defs/copy" },
+            "description": { "$ref": "#/$defs/copy" },
+            "buttonLabel": { "$ref": "#/$defs/copy" },
+            "inputLabel": { "$ref": "#/$defs/copy" },
+            "placeholder": { "$ref": "#/$defs/copy" },
+            "ackLabel": { "$ref": "#/$defs/copy" },
+            "noteLabel": { "$ref": "#/$defs/copy" }
+          },
+          "additionalProperties": false
+        },
+        "footer": {
+          "type": "object",
+          "required": ["status", "note", "versionLabel", "version"],
+          "properties": {
+            "status": { "$ref": "#/$defs/copy" },
+            "note": { "$ref": "#/$defs/copy" },
+            "versionLabel": { "$ref": "#/$defs/copy" },
+            "version": { "$ref": "#/$defs/copy" }
+          },
+          "additionalProperties": false
+        },
+        "route_titles": {
+          "type": "object",
+          "required": ["dashboard", "analytics", "settings", "unknown"],
+          "additionalProperties": false,
+          "properties": {
+            "dashboard": { "const": "Dashboard - Northstar Workspace" },
+            "analytics": { "const": "Analytics - Northstar Workspace" },
+            "settings": { "const": "Settings - Northstar Workspace" },
+            "unknown": { "const": "Page not found - Northstar Workspace" }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "dashboardRow": {
+      "type": "object",
+      "required": ["id", "name", "owner", "initials", "team", "status", "health", "progress", "updated", "dueDate"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^prj-[a-z]+$" },
+        "name": { "$ref": "#/$defs/copy" },
+        "owner": { "$ref": "#/$defs/copy" },
+        "initials": { "type": "string", "minLength": 2, "maxLength": 2 },
+        "team": { "$ref": "#/$defs/copy" },
+        "status": { "$ref": "#/$defs/copy" },
+        "health": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "progress": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "updated": { "$ref": "#/$defs/copy" },
+        "dueDate": { "type": "string", "format": "date" }
+      },
+      "additionalProperties": false
+    },
+    "dynamicAction": {
+      "type": "object",
+      "required": [
+        "title",
+        "description",
+        "buttonLabel",
+        "inputLabel",
+        "inputPlaceholder",
+        "previewLabel",
+        "statusIdle",
+        "statusWorking",
+        "statusUpdated",
+        "statusEmpty",
+        "statusError",
+        "maxFilterLength"
+      ],
+      "properties": {
+        "title": { "$ref": "#/$defs/copy" },
+        "description": { "$ref": "#/$defs/copy" },
+        "buttonLabel": { "$ref": "#/$defs/copy" },
+        "inputLabel": { "$ref": "#/$defs/copy" },
+        "inputPlaceholder": { "$ref": "#/$defs/copy" },
+        "previewLabel": { "$ref": "#/$defs/copy" },
+        "statusIdle": { "$ref": "#/$defs/copy" },
+        "statusWorking": { "$ref": "#/$defs/copy" },
+        "statusUpdated": { "$ref": "#/$defs/copy" },
+        "statusEmpty": { "$ref": "#/$defs/copy" },
+        "statusError": { "$ref": "#/$defs/copy" },
+        "maxFilterLength": { "type": "integer", "minimum": 1, "maximum": 512 }
+      },
+      "additionalProperties": false
+    },
+    "analyticsSeries": {
+      "type": "object",
+      "required": ["id", "label", "unit", "intent", "points"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^series-[a-z0-9-]+$" },
+        "label": { "$ref": "#/$defs/copy" },
+        "unit": { "type": "string", "minLength": 1 },
+        "intent": { "enum": ["positive", "warning", "neutral"] },
+        "points": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["label", "value"],
+            "properties": {
+              "label": { "$ref": "#/$defs/copy" },
+              "value": { "type": "number" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "emptyState": {
+      "type": "object",
+      "required": ["title", "description"],
+      "properties": {
+        "title": { "$ref": "#/$defs/copy" },
+        "description": { "$ref": "#/$defs/copy" },
+        "actionLabel": { "$ref": "#/$defs/copy" }
+      },
+      "additionalProperties": false
+    },
+    "errorState": {
+      "type": "object",
+      "required": ["code", "title", "description"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^ERR_[A-Z_]+$" },
+        "title": { "$ref": "#/$defs/copy" },
+        "description": { "$ref": "#/$defs/copy" }
+      },
+      "additionalProperties": false
+    },
+    "routeNotFoundState": {
+      "type": "object",
+      "required": ["code", "title", "description", "actionLabel", "actionHash"],
+      "properties": {
+        "code": { "const": "ERR_ROUTE_NOT_FOUND" },
+        "title": { "$ref": "#/$defs/copy" },
+        "description": { "$ref": "#/$defs/copy" },
+        "actionLabel": { "$ref": "#/$defs/copy" },
+        "actionHash": { "$ref": "#/$defs/hashUrl" }
+      },
+      "additionalProperties": false
+    },
+    "formState": {
+      "type": "object",
+      "required": ["code", "label", "message", "tone", "ariaLive"],
+      "properties": {
+        "code": { "type": ["string", "null"] },
+        "label": { "$ref": "#/$defs/copy" },
+        "message": { "$ref": "#/$defs/copy" },
+        "tone": { "enum": ["neutral", "pending", "positive", "critical"] },
+        "ariaLive": { "enum": ["polite", "assertive"] }
+      },
+      "additionalProperties": false
+    },
+    "qaActionCopy": {
+      "type": "object",
+      "required": ["label", "description"],
+      "properties": {
+        "label": { "$ref": "#/$defs/copy" },
+        "description": { "$ref": "#/$defs/copy" }
+      },
+      "additionalProperties": false
+    },
+    "selectorContract": {
+      "type": "object",
+      "required": [
+        "$schema",
+        "contractVersion",
+        "fixtureVersion",
+        "productName",
+        "document",
+        "routeNames",
+        "canonicalUrls",
+        "routeTitles",
+        "routes",
+        "defaultRoute",
+        "fallbackRoute",
+        "activeNav",
+        "historyState",
+        "routeAnnouncer",
+        "skipLink",
+        "landmarks",
+        "selectors",
+        "ids",
+        "dataQa",
+        "roles",
+        "events",
+        "shadow",
+        "postMessage",
+        "timing",
+        "ringBufferCapacity",
+        "logChannels",
+        "logEntrySchema",
+        "logApi",
+        "logRedactionPolicy",
+        "qa",
+        "chaos",
+        "trust",
+        "forms",
+        "eventLog",
+        "modal",
+        "userMenu",
+        "forbiddenVisibleCopy",
+        "copyAudit",
+        "embeddedRuntime"
+      ],
+      "properties": {
+        "$schema": { "const": "./contract_schema.json" },
+        "contractVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "fixtureVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "productName": { "const": "Northstar Workspace" },
+        "document": {
+          "type": "object",
+          "required": ["entrypoint", "protocol", "buildStepRequired", "externalNetwork", "persistentStorage", "localOnly", "contentScript"],
+          "properties": {
+            "entrypoint": { "const": "index.html" },
+            "protocol": { "const": "file://" },
+            "buildStepRequired": { "const": false },
+            "externalNetwork": { "const": false },
+            "persistentStorage": { "const": false },
+            "localOnly": { "const": true },
+            "contentScript": {
+              "type": "object",
+              "required": ["id", "type", "fixture", "parity"],
+              "properties": {
+                "id": { "const": "product-content" },
+                "type": { "const": "application/json" },
+                "fixture": { "const": "tests/fixtures/product_content.json" },
+                "parity": { "const": "identical" },
+                "parityTest": { "type": "string" }
+              },
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "routeNames": { "const": ["dashboard", "analytics", "settings", "unknown"] },
+        "canonicalUrls": { "const": ["#/dashboard", "#/analytics", "#/settings", "#/<unknown>"] },
+        "routeTitles": {
+          "type": "object",
+          "required": ["dashboard", "analytics", "settings", "unknown"],
+          "additionalProperties": false,
+          "properties": {
+            "dashboard": { "const": "Dashboard - Northstar Workspace" },
+            "analytics": { "const": "Analytics - Northstar Workspace" },
+            "settings": { "const": "Settings - Northstar Workspace" },
+            "unknown": { "const": "Page not found - Northstar Workspace" }
+          }
+        },
+        "routes": {
+          "type": "object",
+          "required": ["dashboard", "analytics", "settings", "unknown"],
+          "additionalProperties": false,
+          "properties": {
+            "dashboard": { "$ref": "#/$defs/routeEntry" },
+            "analytics": { "$ref": "#/$defs/routeEntry" },
+            "settings": { "$ref": "#/$defs/routeEntry" },
+            "unknown": { "$ref": "#/$defs/routeEntry" }
+          }
+        },
+        "defaultRoute": { "const": "dashboard" },
+        "fallbackRoute": { "const": "unknown" },
+        "activeNav": {
+          "type": "object",
+          "required": ["attribute", "value", "absentValue", "classToken", "container", "items", "expectations"],
+          "properties": {
+            "attribute": { "const": "aria-current" },
+            "value": { "const": "page" },
+            "absentValue": { "type": "null" },
+            "classToken": { "type": "string", "minLength": 1 },
+            "container": {
+              "type": "object",
+              "required": ["element", "role", "selector", "accessibleName"],
+              "properties": {
+                "element": { "const": "nav" },
+                "role": { "const": "navigation" },
+                "selector": { "$ref": "#/$defs/cssSelector" },
+                "accessibleName": { "$ref": "#/$defs/copy" }
+              },
+              "additionalProperties": false
+            },
+            "items": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["route", "label", "hash", "dataQa", "selector"],
+                "properties": {
+                  "route": { "enum": ["dashboard", "analytics", "settings"] },
+                  "label": { "$ref": "#/$defs/copy" },
+                  "hash": { "$ref": "#/$defs/hashUrl" },
+                  "dataQa": { "type": "string", "pattern": "^nav-(dashboard|analytics|settings)$" },
+                  "selector": { "$ref": "#/$defs/cssSelector" },
+                  "textSelector": { "$ref": "#/$defs/cssSelector" }
+                },
+                "additionalProperties": false
+              }
+            },
+            "expectations": {
+              "type": "object",
+              "required": ["exactlyOneActive", "activeMatchesRoute", "unknownRouteHasNoActiveItem", "activeRemovesFromOtherItems"],
+              "properties": {
+                "exactlyOneActive": { "const": true },
+                "activeMatchesRoute": { "const": true },
+                "unknownRouteHasNoActiveItem": { "const": true },
+                "activeRemovesFromOtherItems": { "const": true }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "historyState": {
+          "type": "object",
+          "required": ["shape", "requiredKeys", "paramsDefault", "enteredAtType", "pushState", "pushStateMethod", "resolvers", "fallback", "fallbackOrder", "fallbackRebuildsState", "mirror", "mirrorKeys", "mirrorUpdatedOn"],
+          "properties": {
+            "shape": {
+              "type": "object",
+              "required": ["route", "params", "enteredAt"],
+              "additionalProperties": false,
+              "properties": {
+                "route": { "const": "string" },
+                "params": { "const": "object" },
+                "enteredAt": { "const": "number" }
+              }
+            },
+            "requiredKeys": { "const": ["route", "params", "enteredAt"] },
+            "paramsDefault": { "type": "object" },
+            "enteredAtType": { "const": "epoch-milliseconds" },
+            "pushState": { "type": "string", "pattern": "history\\.pushState" },
+            "pushStateMethod": { "const": "history.pushState" },
+            "resolvers": { "const": ["popstate", "hashchange"] },
+            "fallback": { "const": "location.hash" },
+            "fallbackOrder": { "const": ["pushState", "location.hash"] },
+            "fallbackRebuildsState": { "const": true },
+            "mirror": { "const": "window.__QA_ROUTE_STATE" },
+            "mirrorKeys": { "const": ["route", "params", "enteredAt"] },
+            "mirrorUpdatedOn": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "unknownRouteParamKey": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "routeAnnouncer": {
+          "type": "object",
+          "required": ["id", "selector", "role", "ariaLive", "heading", "announceTemplate", "announceOn"],
+          "properties": {
+            "id": { "const": "route-announcer" },
+            "selector": { "const": "#route-announcer" },
+            "role": { "const": "status" },
+            "ariaLive": { "const": "polite" },
+            "ariaAtomic": { "const": true },
+            "heading": {
+              "type": "object",
+              "required": ["id", "selector", "element", "tabindex", "focusOnRouteChange", "count"],
+              "properties": {
+                "id": { "const": "route-heading" },
+                "selector": { "const": "#route-heading" },
+                "element": { "const": "h1" },
+                "tabindex": { "const": -1 },
+                "focusOnRouteChange": { "const": true },
+                "count": { "const": 1 }
+              },
+              "additionalProperties": false
+            },
+            "announceTemplate": { "type": "string", "minLength": 1 },
+            "announceOn": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        "skipLink": {
+          "type": "object",
+          "required": ["selector", "href", "label", "targetId", "firstFocusableInDocument"],
+          "properties": {
+            "selector": { "const": "[data-qa=\"skip-link\"]" },
+            "href": { "const": "#main-content" },
+            "label": { "$ref": "#/$defs/copy" },
+            "targetId": { "const": "main-content" },
+            "firstFocusableInDocument": { "const": true }
+          },
+          "additionalProperties": false
+        },
+        "landmarks": {
+          "type": "object",
+          "required": ["banner", "navigation", "main", "complementary", "contentinfo"],
+          "additionalProperties": { "type": "object" }
+        },
+        "selectors": {
+          "type": "object",
+          "required": [
+            "dynamicTargetButton",
+            "dynamicTargetInput",
+            "secretTargetSlot",
+            "secretTargetButton",
+            "shadowHost",
+            "shadowInternalButton",
+            "shadowInternalInput",
+            "sandboxIframe",
+            "iframeForm",
+            "iframeUserInput",
+            "iframeSubmitButton",
+            "profileForm",
+            "profileName",
+            "profileEmail",
+            "profileSubmit",
+            "formStatus",
+            "eventLog",
+            "eventLogRow",
+            "eventLogFilterChannel",
+            "eventLogSearch",
+            "eventLogCopy",
+            "eventLogSizeToggle",
+            "qaDrawer",
+            "qaDrawerClose",
+            "modal",
+            "modalTitle",
+            "modalClose",
+            "modalDismiss",
+            "trustInput",
+            "comboboxTrigger",
+            "comboboxListbox",
+            "comboboxOption",
+            "comboboxValueInput",
+            "clickShield"
+          ],
+          "additionalProperties": { "$ref": "#/$defs/selectorEntry" }
+        },
+        "ids": {
+          "type": "object",
+          "required": [
+            "secret-target-btn",
+            "secret-target-slot",
+            "shadow-host-component",
+            "shadow-inside-btn",
+            "shadow-inside-input",
+            "sandbox-iframe",
+            "iframe-form",
+            "iframe-user",
+            "iframe-submit-btn",
+            "event-log",
+            "event-log-filter-channel",
+            "event-log-search",
+            "event-log-copy",
+            "event-log-size-toggle",
+            "qa-drawer",
+            "qa-drawer-close",
+            "qa-drawer-title",
+            "demo-modal",
+            "demo-modal-title",
+            "demo-modal-close",
+            "demo-modal-dismiss",
+            "route-heading",
+            "route-announcer",
+            "main-content",
+            "genuine-username-input",
+            "custom-role-combobox",
+            "custom-role-listbox",
+            "hidden-custom-role",
+            "btn-chaos-popup",
+            "btn-chaos-mutate",
+            "btn-chaos-overlap",
+            "chaos-click-shield"
+          ],
+          "additionalProperties": { "type": "string", "pattern": "^#" }
+        },
+        "dataQa": {
+          "type": "object",
+          "required": [
+            "dynamic-target-btn",
+            "dynamic-target-input",
+            "secret-target-slot",
+            "shadow-host-component",
+            "shadow-inside-btn",
+            "shadow-inside-input",
+            "sandbox-iframe",
+            "iframe-form",
+            "iframe-user-input",
+            "iframe-submit-btn",
+            "profile-form",
+            "profile-name",
+            "profile-email",
+            "profile-submit",
+            "form-status",
+            "event-log",
+            "event-log-row",
+            "event-log-filter-channel",
+            "event-log-search",
+            "event-log-copy",
+            "event-log-size-toggle",
+            "qa-drawer",
+            "qa-drawer-close",
+            "qa-action-popup",
+            "qa-action-mutate",
+            "qa-action-shield",
+            "click-shield",
+            "skip-link",
+            "genuine-username-input"
+          ],
+          "additionalProperties": { "$ref": "#/$defs/cssSelector" }
+        },
+        "roles": {
+          "type": "object",
+          "required": ["navigation", "main", "complementary", "banner", "contentinfo", "combobox", "listbox", "option", "dialog", "log", "formStatus", "routeAnnouncer", "skipLink"],
+          "additionalProperties": {
+            "type": "object",
+            "required": ["role", "selector"],
+            "properties": {
+              "role": { "type": "string", "minLength": 1 },
+              "selector": { "$ref": "#/$defs/cssSelector" },
+              "accessibleName": { "$ref": "#/$defs/copy" },
+              "ariaLive": { "enum": ["polite", "assertive"] },
+              "ariaModal": { "const": "true" },
+              "ariaLabelledby": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "events": {
+          "type": "object",
+          "required": ["shadowNodeInteract", "iframeFormSubmit", "iframeFormAck", "postMessage", "popstate", "hashchange", "keydown", "click", "input", "submit", "pointerIntercept"],
+          "properties": {
+            "shadowNodeInteract": { "const": "shadow-node-interact" },
+            "shadowEventConstructor": { "const": "CustomEvent" },
+            "iframeFormSubmit": { "const": "sandbox-form-submit" },
+            "iframeFormAck": { "const": "sandbox-form-ack" },
+            "postMessage": { "const": "message" },
+            "popstate": { "const": "popstate" },
+            "hashchange": { "const": "hashchange" },
+            "keydown": { "const": "keydown" },
+            "click": { "const": "click" },
+            "input": { "const": "input" },
+            "submit": { "const": "submit" },
+            "pointerIntercept": { "const": "CLICK_INTERCEPTED" }
+          },
+          "additionalProperties": false
+        },
+        "shadow": {
+          "type": "object",
+          "required": ["customElement", "definition", "tagSelector", "hostSelector", "mode", "modeAssertion", "eventName", "eventConstructor", "bubbles", "composed", "detailKeys", "detailShape", "attribution"],
+          "properties": {
+            "customElement": { "const": "sandbox-shadow-card" },
+            "definition": { "type": "string", "pattern": "customElements\\.define" },
+            "tagSelector": { "const": "sandbox-shadow-card" },
+            "hostSelector": { "const": "[data-qa=\"shadow-host-component\"]" },
+            "mode": { "const": "open" },
+            "modeAssertion": { "type": "string", "pattern": "attachShadow" },
+            "eventName": { "const": "shadow-node-interact" },
+            "eventConstructor": { "const": "CustomEvent" },
+            "bubbles": { "const": true },
+            "composed": { "const": true },
+            "cancelable": { "const": false },
+            "detailKeys": { "const": ["nodeId", "action", "valueLength", "trusted"] },
+            "detailShape": {
+              "type": "object",
+              "required": ["nodeId", "action", "valueLength", "trusted"],
+              "additionalProperties": false,
+              "properties": {
+                "nodeId": { "const": "string" },
+                "action": { "const": "string" },
+                "valueLength": { "const": "number" },
+                "trusted": { "const": "boolean" }
+              }
+            },
+            "detailRules": { "type": "object" },
+            "attribution": { "const": "composedPath()[0]" }
+          },
+          "additionalProperties": false
+        },
+        "postMessage": {
+          "type": "object",
+          "required": ["version", "versionKey", "envelopeKeys", "sourceValues", "inboundTypes", "outboundTypes", "payloadKeys", "payloadKeyUnion", "ackReasons", "validation"],
+          "properties": {
+            "version": { "const": 1 },
+            "versionKey": { "const": "v" },
+            "envelopeKeys": { "const": ["v", "source", "type", "requestId", "payload"] },
+            "sourceValues": { "const": ["parent", "sandbox-frame"] },
+            "inboundTypes": { "const": ["sandbox-form-submit"] },
+            "outboundTypes": { "const": ["sandbox-form-ack"] },
+            "payloadKeys": {
+              "type": "object",
+              "required": ["sandbox-form-submit", "sandbox-form-ack"],
+              "additionalProperties": false,
+              "properties": {
+                "sandbox-form-submit": { "const": ["fieldName", "valueLength", "submittedAt"] },
+                "sandbox-form-ack": { "const": ["requestId", "accepted", "reason"] }
+              }
+            },
+            "payloadKeyUnion": {
+              "type": "array",
+              "minItems": 6,
+              "items": { "enum": ["fieldName", "valueLength", "submittedAt", "requestId", "accepted", "reason"] }
+            },
+            "ackReasons": { "const": ["accepted", "validation_error", "malformed", "unexpected_source"] },
+            "acceptedReason": { "const": "accepted" },
+            "validationErrorReason": { "const": "validation_error" },
+            "malformedReason": { "const": "malformed" },
+            "unexpectedSourceReason": { "const": "unexpected_source" },
+            "validation": {
+              "type": "object",
+              "required": ["sourceWindowCheck", "validatesEnvelope", "ignoreMalformed", "ignoreUnexpectedSource", "throwOnInvalid", "wildcardTargetOrigin", "sensitivePayload"],
+              "properties": {
+                "sourceWindowCheck": { "const": "event.source === iframe.contentWindow" },
+                "validatesEnvelope": { "const": true },
+                "validatesVersion": { "const": true },
+                "validatesSource": { "const": true },
+                "validatesType": { "const": true },
+                "ignoreMalformed": { "const": true },
+                "ignoreUnexpectedSource": { "const": true },
+                "throwOnInvalid": { "const": false },
+                "wildcardTargetOrigin": { "const": false },
+                "sensitivePayload": { "const": false }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "timing": {
+          "type": "object",
+          "required": ["secretInjectionMs", "modalAutoDismissMs", "profileSubmitLoadingMs", "timingToleranceMs"],
+          "additionalProperties": false,
+          "properties": {
+            "secretInjectionMs": { "const": 3000 },
+            "modalAutoDismissMs": { "const": 8000 },
+            "profileSubmitLoadingMs": { "const": 300 },
+            "timingToleranceMs": { "const": 250 }
+          }
+        },
+        "ringBufferCapacity": { "const": 250 },
+        "logChannels": { "const": ["dom", "shadow", "iframe", "route", "chaos", "error"] },
+        "logEntrySchema": {
+          "type": "object",
+          "required": ["type", "additionalProperties", "required", "properties"],
+          "properties": {
+            "type": { "const": "object" },
+            "additionalProperties": { "const": false },
+            "required": { "const": ["seq", "ts", "channel", "type", "target", "detail", "trusted"] },
+            "properties": {
+              "type": "object",
+              "required": ["seq", "ts", "channel", "type", "target", "detail", "trusted"],
+              "additionalProperties": { "type": "object", "minProperties": 1 }
+            }
+          },
+          "additionalProperties": false
+        },
+        "logApi": {
+          "type": "object",
+          "required": ["global", "methods", "capacity", "eviction"],
+          "properties": {
+            "global": { "const": "window.__QA_LOG" },
+            "methods": { "const": ["push", "subscribe", "flush", "logs"] },
+            "capacity": { "const": 250 },
+            "eviction": { "const": "fifo" }
+          },
+          "additionalProperties": false
+        },
+        "logRedactionPolicy": {
+          "type": "object",
+          "required": ["storeRawValues", "maskFormat", "redactedToken", "allowedValueFields", "forbiddenDetailKeys", "appliesTo", "attribution", "renderRedaction", "copyRedaction"],
+          "properties": {
+            "storeRawValues": { "const": false },
+            "maskFormat": { "type": "string", "pattern": "length:" },
+            "redactedToken": { "type": "string", "minLength": 1 },
+            "allowedValueFields": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+            "forbiddenDetailKeys": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": ["value", "rawValue", "inputValue", "profileName", "profileEmail", "trustInput", "password", "token", "secret"]
+              }
+            },
+            "appliesTo": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+            "attribution": { "const": "composedPath()[0]" },
+            "renderRedaction": { "const": true },
+            "copyRedaction": { "const": true }
+          },
+          "additionalProperties": false
+        },
+        "qa": {
+          "type": "object",
+          "required": [
+            "queryParam",
+            "queryValue",
+            "shortcut",
+            "shortcutKey",
+            "modifiers",
+            "repeat",
+            "datasetKey",
+            "datasetValues",
+            "defaultState",
+            "listenerPhase",
+            "worksFromShadowRoot",
+            "worksFromIframe",
+            "drawerHiddenAttribute",
+            "surfaceMounting",
+            "closeKey",
+            "focusRestore"
+          ],
+          "properties": {
+            "queryParam": { "const": "qa" },
+            "queryValue": { "const": "1" },
+            "shortcut": { "const": "Alt+Shift+Q" },
+            "shortcutKey": { "const": "KeyQ" },
+            "modifiers": {
+              "type": "object",
+              "required": ["alt", "shift", "ctrl", "meta"],
+              "additionalProperties": false,
+              "properties": {
+                "alt": { "const": true },
+                "shift": { "const": true },
+                "ctrl": { "const": false },
+                "meta": { "const": false }
+              }
+            },
+            "repeat": { "const": false },
+            "datasetKey": { "const": "qaOverlay" },
+            "datasetValues": { "const": ["open", "closed"] },
+            "defaultState": { "const": "closed" },
+            "listenerPhase": { "const": "capture" },
+            "worksFromShadowRoot": { "const": true },
+            "worksFromIframe": { "const": false },
+            "drawerHiddenAttribute": { "const": "hidden" },
+            "surfaceMounting": { "const": "eager" },
+            "closeKey": { "const": "Escape" },
+            "focusRestore": { "type": "string", "minLength": 1 },
+            "focusOnShortcutReveal": { "type": "string", "minLength": 1 },
+            "focusOnQueryReveal": { "const": false },
+            "programmaticHandles": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          },
+          "additionalProperties": true
+        },
+        "chaos": {
+          "type": "object",
+          "required": ["global", "enabledFlag", "defaultEnabled", "actions", "callableBeforeEnabled", "popup", "mutate", "shield", "controls"],
+          "properties": {
+            "global": { "const": "window.chaos" },
+            "enabledFlag": { "const": "enabled" },
+            "defaultEnabled": { "const": false },
+            "actions": { "const": ["popup", "mutate", "shield"] },
+            "callableBeforeEnabled": { "const": true },
+            "enabledSemantics": { "const": "gates-visible-controls-only" },
+            "enabledOnQaOpen": { "const": true },
+            "enabledOnQaClose": { "const": false },
+            "mutationAlgorithm": { "const": "fisher-yates" },
+            "mutationPreservesCardIdentity": { "const": true },
+            "popup": {
+              "type": "object",
+              "required": ["action", "modalSelector", "autoDismissMs", "timingKey", "dismissOnEscape"],
+              "properties": {
+                "action": { "const": "popup" },
+                "modalSelector": { "const": "#demo-modal" },
+                "autoDismissMs": { "const": 8000 },
+                "timingKey": { "const": "modalAutoDismissMs" },
+                "dismissOnEscape": { "const": true }
+              },
+              "additionalProperties": false
+            },
+            "mutate": {
+              "type": "object",
+              "required": ["action", "containerSelector", "algorithm"],
+              "properties": {
+                "action": { "const": "mutate" },
+                "containerSelector": { "$ref": "#/$defs/cssSelector" },
+                "stableIdentityAttribute": { "type": "string", "minLength": 1 },
+                "algorithm": { "const": "fisher-yates" }
+              },
+              "additionalProperties": false
+            },
+            "shield": {
+              "type": "object",
+              "required": ["action", "selector", "intercepts", "telemetry"],
+              "properties": {
+                "action": { "const": "shield" },
+                "selector": { "$ref": "#/$defs/cssSelector" },
+                "resolvers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/cssSelector" } },
+                "intercepts": { "const": "click" },
+                "telemetry": { "const": "CLICK_INTERCEPTED" }
+              },
+              "additionalProperties": false
+            },
+            "controls": {
+              "type": "object",
+              "required": ["popup", "mutate", "shield"],
+              "additionalProperties": false,
+              "properties": {
+                "popup": { "$ref": "#/$defs/chaosControl" },
+                "mutate": { "$ref": "#/$defs/chaosControl" },
+                "shield": { "$ref": "#/$defs/chaosControl" }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "trust": {
+          "type": "object",
+          "required": ["global", "frozen", "codes", "cadenceThresholdMs", "requiresIsTrusted", "setterTrap", "attackSimulation"],
+          "properties": {
+            "global": { "const": "window.__QA_TRUST_ERROR_CODES" },
+            "frozen": { "const": true },
+            "codes": {
+              "type": "object",
+              "required": ["SYNTHETIC_VALUE_SETTER", "UNTRUSTED_EVENT", "CADENCE_VIOLATION", "ACCEPTED"],
+              "additionalProperties": false,
+              "properties": {
+                "SYNTHETIC_VALUE_SETTER": { "const": "ERR_TRUST_SYNTHETIC_SETTER" },
+                "UNTRUSTED_EVENT": { "const": "ERR_TRUST_UNTRUSTED_EVENT" },
+                "CADENCE_VIOLATION": { "const": "ERR_TRUST_CADENCE" },
+                "ACCEPTED": { "const": "OK_TRUSTED_INPUT" }
+              }
+            },
+            "cadenceThresholdMs": { "const": 50 },
+            "requiresIsTrusted": { "const": true },
+            "setterTrap": { "const": "HTMLInputElement.prototype.value" },
+            "setterTrapProperty": { "const": "value" },
+            "inputSelector": { "$ref": "#/$defs/cssSelector" },
+            "attackSimulation": { "type": "object" },
+            "events": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        "forms": {
+          "type": "object",
+          "required": ["profile", "combobox", "trustInput"],
+          "properties": {
+            "profile": {
+              "type": "object",
+              "required": ["formSelector", "selectors", "fields", "states", "initialState", "codes", "emailPattern", "loadingMs", "loadingTimingKey", "statusRole", "statusAriaLive", "network", "persistence", "resetOnRouteChange", "validationDisplay"],
+              "properties": {
+                "formSelector": { "const": "[data-qa=\"profile-form\"]" },
+                "selectors": {
+                  "type": "object",
+                  "required": ["name", "email", "submit", "status"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": { "const": "[data-qa=\"profile-name\"]" },
+                    "email": { "const": "[data-qa=\"profile-email\"]" },
+                    "submit": { "const": "[data-qa=\"profile-submit\"]" },
+                    "status": { "const": "[data-qa=\"form-status\"]" }
+                  }
+                },
+                "fields": { "const": ["name", "email"] },
+                "states": { "const": ["idle", "loading", "success", "validation_error"] },
+                "initialState": { "const": "idle" },
+                "codes": {
+                  "type": "object",
+                  "required": ["nameRequired", "emailInvalid", "saved"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "nameRequired": { "const": "ERR_PROFILE_NAME_REQUIRED" },
+                    "emailInvalid": { "const": "ERR_PROFILE_EMAIL_INVALID" },
+                    "saved": { "const": "OK_PROFILE_SAVED" }
+                  }
+                },
+                "emailPattern": { "type": "string", "minLength": 1 },
+                "loadingMs": { "const": 300 },
+                "loadingTimingKey": { "const": "profileSubmitLoadingMs" },
+                "statusRole": { "const": "status" },
+                "statusAriaLive": { "const": "polite" },
+                "network": { "const": false },
+                "persistence": { "const": false },
+                "resetOnRouteChange": { "const": true },
+                "validationDisplay": { "const": "inline" }
+              },
+              "additionalProperties": false
+            },
+            "combobox": {
+              "type": "object",
+              "required": ["trigger", "listbox", "option", "valueInput", "role", "popupRole", "optionRole", "ariaAttributes", "keys", "outsideClickCloses", "options"],
+              "properties": {
+                "trigger": { "const": "#custom-role-combobox" },
+                "listbox": { "const": "#custom-role-listbox" },
+                "option": { "type": "string", "minLength": 1 },
+                "valueInput": { "const": "#hidden-custom-role" },
+                "role": { "const": "combobox" },
+                "popupRole": { "const": "listbox" },
+                "optionRole": { "const": "option" },
+                "ariaAttributes": { "const": ["aria-expanded", "aria-controls", "aria-activedescendant", "aria-selected"] },
+                "keys": { "const": ["ArrowUp", "ArrowDown", "Enter", "Escape", "Tab"] },
+                "outsideClickCloses": { "const": true },
+                "options": {
+                  "type": "array",
+                  "minItems": 4,
+                  "items": {
+                    "type": "object",
+                    "required": ["id", "label", "value"],
+                    "properties": {
+                      "id": { "type": "string", "pattern": "^role-[a-z]+$" },
+                      "label": { "$ref": "#/$defs/copy" },
+                      "value": { "type": "string", "minLength": 1 }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "trustInput": {
+              "type": "object",
+              "required": ["selector", "requiresIsTrusted", "cadenceThresholdMs", "codes"],
+              "properties": {
+                "selector": { "const": "[data-qa=\"genuine-username-input\"]" },
+                "requiresIsTrusted": { "const": true },
+                "cadenceThresholdMs": { "const": 50 },
+                "codes": {
+                  "type": "object",
+                  "required": ["syntheticSetter", "untrustedEvent", "cadenceViolation", "accepted"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "syntheticSetter": { "const": "ERR_TRUST_SYNTHETIC_SETTER" },
+                    "untrustedEvent": { "const": "ERR_TRUST_UNTRUSTED_EVENT" },
+                    "cadenceViolation": { "const": "ERR_TRUST_CADENCE" },
+                    "accepted": { "const": "OK_TRUSTED_INPUT" }
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "eventLog": {
+          "type": "object",
+          "required": ["container", "controls", "row", "capacity", "eviction", "searchFields", "attribution", "redaction"],
+          "properties": {
+            "container": {
+              "type": "object",
+              "required": ["id", "selector", "dataQa", "role", "ariaLive", "hiddenByDefault"],
+              "properties": {
+                "id": { "const": "event-log" },
+                "selector": { "const": "#event-log" },
+                "dataQa": { "const": "event-log" },
+                "role": { "const": "log" },
+                "ariaLive": { "const": "polite" },
+                "hiddenByDefault": { "const": true },
+                "hiddenAttribute": { "const": "hidden" }
+              },
+              "additionalProperties": true
+            },
+            "controls": {
+              "type": "object",
+              "required": ["filterChannel", "search", "copy", "sizeToggle"],
+              "properties": {
+                "filterChannel": { "$ref": "#/$defs/eventLogControl" },
+                "search": { "$ref": "#/$defs/eventLogControl" },
+                "copy": { "$ref": "#/$defs/eventLogControl" },
+                "sizeToggle": { "$ref": "#/$defs/eventLogControl" },
+                "clear": { "$ref": "#/$defs/eventLogControl" }
+              },
+              "additionalProperties": false
+            },
+            "row": {
+              "type": "object",
+              "required": ["selector", "dataQa", "element", "maxRendered"],
+              "properties": {
+                "selector": { "const": "[data-qa=\"event-log-row\"]" },
+                "dataQa": { "const": "event-log-row" },
+                "element": { "const": "li" },
+                "maxRendered": { "const": 250 }
+              },
+              "additionalProperties": false
+            },
+            "capacity": { "const": 250 },
+            "eviction": { "const": "fifo" },
+            "searchFields": { "const": ["type", "target", "channel"] },
+            "attribution": { "const": "composedPath()[0]" },
+            "redaction": { "const": "same-as-logRedactionPolicy" }
+          },
+          "additionalProperties": false
+        },
+        "modal": {
+          "type": "object",
+          "required": ["id", "selector", "role", "ariaModal", "ariaLabelledby", "titleId", "titleSelector", "close", "dismiss", "initialFocus", "focusTrap", "escapeCloses", "autoDismissMs", "autoDismissTimingKey", "focusRestore"],
+          "properties": {
+            "id": { "const": "demo-modal" },
+            "selector": { "const": "#demo-modal" },
+            "role": { "const": "dialog" },
+            "ariaModal": { "const": "true" },
+            "ariaLabelledby": { "const": "demo-modal-title" },
+            "ariaLabel": { "type": "null" },
+            "titleId": { "const": "demo-modal-title" },
+            "titleSelector": { "const": "#demo-modal-title" },
+            "close": {
+              "type": "object",
+              "required": ["id", "selector", "accessibleName"],
+              "properties": {
+                "id": { "const": "demo-modal-close" },
+                "selector": { "const": "#demo-modal-close" },
+                "resolvers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/cssSelector" } },
+                "accessibleName": { "const": "Close dialog" }
+              },
+              "additionalProperties": false
+            },
+            "dismiss": {
+              "type": "object",
+              "required": ["id", "selector", "accessibleName"],
+              "properties": {
+                "id": { "const": "demo-modal-dismiss" },
+                "selector": { "const": "#demo-modal-dismiss" },
+                "resolvers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/cssSelector" } },
+                "accessibleName": { "$ref": "#/$defs/copy" }
+              },
+              "additionalProperties": false
+            },
+            "initialFocus": { "const": "close" },
+            "focusTrap": { "const": true },
+            "escapeCloses": { "const": true },
+            "autoDismissMs": { "const": 8000 },
+            "autoDismissTimingKey": { "const": "modalAutoDismissMs" },
+            "focusRestore": { "const": "invoking-element" },
+            "openState": { "type": "string", "minLength": 1 },
+            "closedState": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "userMenu": {
+          "type": "object",
+          "required": ["accessibleName", "role", "element", "href", "route", "selector", "isMenu", "ariaHaspopup", "ariaExpanded"],
+          "properties": {
+            "accessibleName": { "const": "Account settings" },
+            "role": { "const": "link" },
+            "element": { "const": "a" },
+            "href": { "const": "#/settings" },
+            "route": { "const": "settings" },
+            "selector": { "$ref": "#/$defs/cssSelector" },
+            "recommendedDataQa": { "type": "string", "minLength": 1 },
+            "isMenu": { "const": false },
+            "ariaHaspopup": { "type": "null" },
+            "ariaExpanded": { "type": "null" }
+          },
+          "additionalProperties": false
+        },
+        "forbiddenVisibleCopy": {
+          "const": ["sandbox", "challenge", "qa playground", "punching bag", "chaos panel", "trap", "debug console"]
+        },
+        "copyAudit": {
+          "type": "object",
+          "required": ["method", "scope", "defaultRoute", "caseSensitive", "failOnMatch"],
+          "properties": {
+            "method": { "const": "playwright-innerText" },
+            "scope": { "const": "rendered-visible-text" },
+            "defaultRoute": { "const": "dashboard" },
+            "caseSensitive": { "const": false },
+            "failOnMatch": { "const": true },
+            "ignoreHiddenSubtrees": { "const": true },
+            "requiredVisibleCopyKeys": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "requireNavVisible": { "const": true },
+            "requireBrandVisible": { "const": true }
+          },
+          "additionalProperties": false
+        },
+        "embeddedRuntime": {
+          "type": "object",
+          "required": ["scriptId", "scriptType", "fixturePath", "parityAssertion", "keys"],
+          "properties": {
+            "scriptId": { "const": "product-content" },
+            "scriptType": { "const": "application/json" },
+            "fixturePath": { "const": "tests/fixtures/product_content.json" },
+            "parityAssertion": { "type": "string", "minLength": 1 },
+            "keys": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        "recommended": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "routeEntry": {
+      "type": "object",
+      "required": ["route", "hash", "url", "title", "view", "heading", "params", "navItemId", "announcement"],
+      "properties": {
+        "route": { "enum": ["dashboard", "analytics", "settings", "unknown"] },
+        "hash": { "$ref": "#/$defs/hashUrl" },
+        "url": { "type": "string", "pattern": "^index\\.html#/" },
+        "title": { "type": "string", "pattern": "- Northstar Workspace$" },
+        "view": { "enum": ["dashboard", "analytics", "settings", "unknown"] },
+        "heading": { "$ref": "#/$defs/copy" },
+        "params": { "type": "object" },
+        "navItemId": { "type": ["string", "null"] },
+        "announcement": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "selectorEntry": {
+      "type": "object",
+      "required": ["css", "count", "boundary", "availability", "required"],
+      "properties": {
+        "css": { "$ref": "#/$defs/cssSelector" },
+        "element": { "type": "string", "minLength": 1 },
+        "id": { "type": "string", "minLength": 1 },
+        "dataQa": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "ariaLive": { "enum": ["polite", "assertive"] },
+        "ariaModal": { "const": "true" },
+        "accessibleName": { "$ref": "#/$defs/copy" },
+        "count": { "$ref": "#/$defs/countSpec" },
+        "boundary": { "type": "string", "minLength": 1 },
+        "parent": { "type": "string", "minLength": 1 },
+        "availability": {
+          "type": "object",
+          "required": ["window"],
+          "properties": {
+            "window": { "enum": ["always", "after", "on-open", "on-chaos-action"] },
+            "afterMs": { "type": "integer", "minimum": 0 },
+            "timingKey": { "enum": ["secretInjectionMs", "modalAutoDismissMs", "profileSubmitLoadingMs", "timingToleranceMs"] },
+            "toleranceKey": { "type": "string", "minLength": 1 },
+            "injections": { "type": "integer", "minimum": 1 },
+            "beforeWindow": { "enum": ["absent", "present-hidden"] },
+            "mount": { "$ref": "#/$defs/cssSelector" },
+            "layoutShift": { "enum": ["none", "allowed"] },
+            "defaultHidden": { "type": "boolean" },
+            "hiddenAttribute": { "type": "string", "minLength": 1 },
+            "reveal": { "type": "array", "items": { "type": "string" } },
+            "visibleOnRoutes": { "type": "array", "items": { "enum": ["dashboard", "analytics", "settings", "unknown"] } }
+          },
+          "additionalProperties": true
+        },
+        "required": { "type": "boolean" },
+        "resolvers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/cssSelector" } },
+        "attributes": { "type": "object" },
+        "shadowRoot": { "const": "open" },
+        "reserved": { "type": "boolean" },
+        "positioning": { "type": "string" },
+        "initialFocus": { "type": "boolean" },
+        "ariaPressed": { "type": "object" },
+        "sandboxAttribute": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "chaosControl": {
+      "type": "object",
+      "required": ["id", "dataQa", "resolvers", "accessibleName"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "dataQa": { "type": "string", "minLength": 1 },
+        "resolvers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/cssSelector" } },
+        "accessibleName": { "$ref": "#/$defs/copy" }
+      },
+      "additionalProperties": false
+    },
+    "eventLogControl": {
+      "type": "object",
+      "required": ["id", "selector", "dataQa", "accessibleName"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "selector": { "$ref": "#/$defs/cssSelector" },
+        "dataQa": { "type": "string", "minLength": 1 },
+        "accessibleName": { "$ref": "#/$defs/copy" },
+        "values": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "defaultValue": { "type": "string" },
+        "type": { "type": "string" },
+        "redacts": { "type": "boolean" },
+        "ariaPressed": { "type": "boolean" },
+        "states": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "resolvers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/cssSelector" } },
+        "required": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

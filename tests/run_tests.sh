@@ -20,10 +20,19 @@ python3 tests/audit_offline.py
 echo -e "\n[2/4] Running 13 Comprehensive DOM & Architecture Tests..."
 python3 tests/test_sandbox.py
 
-echo -e "\n[3/4] Running Headless Chrome Live JS & CDP Runtime Verification..."
+echo -e "\n[3/6] Running Headless Chrome Live JS & CDP Runtime Verification..."
 python3 tests/test_headless_chrome.py
 
-echo -e "\n[4/4] Verifying Root Mirror Deliverable Parity..."
+echo -e "\n[4/6] Running Documentation Contract Gate..."
+python3 tests/test_docs_contract.py
+
+echo -e "\n[5/6] Running Accessibility Regression Suite..."
+python3 tests/test_accessibility.py
+
+echo -e "\n[6/6] Running Performance & DOM Growth Suite..."
+python3 tests/test_performance.py
+
+echo -e "\n[Mirror] Verifying Root Mirror Deliverable Parity..."
 if [ -f "/home/user/index.html" ]; then
     diff -u "$PROJECT_ROOT/index.html" "/home/user/index.html"
     echo "✓ Root mirror (/home/user/index.html) is bit-for-bit identical to deliverable"
